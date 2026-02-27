@@ -14,11 +14,11 @@
 
 ## SYSTEM REQUIREMENTS
 ### OS Components to Implement (At least 4)
-#### Process Management 
+#### 1. Process Management 
 - Create, execute, suspend, and terminate processes using C
 - Rerpesent process states (New, Ready, Running, Waiting, Terminated)
 - Maintain a Process Control Block (PCB) structure 
-#### CPU Scheduling 
+#### 2. CPU Scheduling 
 - Implement and compare at least two(2) scheduling algorithms 
 - - First Come First Serve (FCFS)
 - - Shortest Job First (SJF)
@@ -28,21 +28,21 @@
 - - Waiting time 
 - - Turnaround 
 - - CPU utilization 
-#### Memory Management 
+#### 3. Memory Management 
 - Simulate momery allocation 
 - - First Fit / Best Fit / Worst Fit 
 - - Paging (optional bonus)
 - Track memory usage fragamentation 
-#### Inter - Process Communication (ICP)
+#### 4. Inter - Process Communication (ICP)
 - Implement ICP usage:
 - - Pipes 
 - - Message queues 
 - - Shared memory 
 - Demonstrate coordination between emergency processes 
-#### Deadlock Handling 
+#### 5. Deadlock Handling 
 - Simulate resource allocation (e.g. communication channels, vehicles)
 - Implement deadlock prevention, detection, or avoidance (Banker's Alogorithm)
-#### File Management 
+#### 6. File Management 
 - Log emergency events and system decisions to files 
 - Implement basic file read/ write operations in C
 
