@@ -7,5 +7,7 @@ int main(){
 
    int choice = menu();
 
+   printf("Complete.");
+
    return 0;
 }
