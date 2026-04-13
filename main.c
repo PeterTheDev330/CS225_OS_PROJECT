@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "menu.h"
 #include "process.h"
-
-int currentTime = 0;
+#include "process.c"
 
 int main(){
 
@@ -17,8 +17,9 @@ int main(){
         switch(choice) {
 
             case 1:
-               printf("Process Management\n");
-               // processMenu();
+               // printf("Process Management\n");
+               system("cls");
+               processMenu();
                system("pause");
                system("cls");
                break;

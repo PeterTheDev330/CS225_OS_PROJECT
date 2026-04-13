@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "process.h"
-#include "main.c"
+// #include "main.c"
 
 void processMenu(){
    
@@ -26,6 +26,7 @@ void processMenu(){
 //             current->priority, current->burst_time);
 //      current = current->next;
 //  }
+
    printf("---------------------------------------------------------\n\n\n");
 
    printf("[1] Create New Emergency Task \n");
