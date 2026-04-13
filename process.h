@@ -1,8 +1,17 @@
+#ifndef PROCESS_H
+#define PROCESS_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 
-#include<stdio.h>
+void processTable();
+void processMenu();
+void suspendProcess();
+void terminateProcess();
+void viewDetails();
+void viewProcessQueue();
 
-int process(){
 
-    printf("This is the header file for Process: \n");
-}
+#endif

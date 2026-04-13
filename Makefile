@@ -1,13 +1,17 @@
 CC = gcc
-CFLAGS = -Wall -Wextra
-TARGET = main.exe
-SOURCES = main.c
+CFLAGS = -Wall -Wextra -g
 
-$(TARGET): $(SOURCES)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCES)
+SRCS = main.c process.c scheduler.c memory.c logger.c
+OBJS = $(SRCS:.c=.o)
+TARGET = serc_os
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(TARGET)
-
-run: $(TARGET)
-	./$(TARGET)
+	rm -f $(OBJS) $(TARGET)
