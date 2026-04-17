@@ -1,68 +1,141 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "globals.h"
 #include "menu.h"
 #include "process.h"
 #include "process.c"
 
 int main(){
 
+   // clearBuffer();
+   int pid;
+   int choice;
+   // clearBuffer();
 
-    int choice;
+   while(1) {
+      // printf("\nPress any key to continue...\n");
+      // clearBuffer();
 
-    while(1) {
+      choice = menu();
 
-        choice = menu();
+      switch(choice){
+         case 1:
+            // process management
+            system("cls");
+            // clearBuffer();
+            int processChoice = processMenu();
 
-        switch(choice) {
+            switch(processChoice){
+               case 1:
+                  // create Process;
 
-            case 1:
-               // printf("Process Management\n");
-               system("cls");
-               processMenu();
-               system("pause");
-               system("cls");
-               break;
+                  char name[30];
+                  int taskNumber, priority, burstTime, memoryRequired;
+                  
+                  // printf("Process Management\n");
+                  system("cls");
+                  // clearBuffer();
+                  // system("pause");
 
-            case 2:
-               printf("Scheduling\n");
-               system("pause");
-               system("cls");
-               break;
+                  printf("\n============================================================== \n");
+                  printf("CREATE EMERGENCY TASK ");
+                  printf("\n============================================================== \n");
 
-            case 3:
-               printf("Memory Management\n");
-               system("pause");
-               system("cls");
-               break;
+                  printf("1. Ambulance Dispatch \n2. Police Unit \n3. Fire Brigade \n");
+                  printf("Enter Task Number: ");
+                  scanf("%d", &taskNumber);
+                  taskName(taskNumber, name, sizeof(name));
 
-            case 4:
-               printf("Deadlock Handling\n");
-               system("pause");
-               system("cls");
-               break;
+                  printf("Priority (1 = Critical, 2 = High, 3 = Medium, 4 = Low, 5 = Minimal): ");
+                  scanf("%d", &priority);
+                  if(priority < 1 || priority > 5){
+                     printf("[ERROR] Priority must be between 1 and 5. \n");
+                     break;
+                  }
 
-            case 5:
-               printf("System Logs\n");
-               system("pause");
-               system("cls");
-               break;
+                  printf("Burst time (ms): ");
+                  scanf("%d", &burstTime);
+                  if(burstTime <= 0){
+                     printf("[ERROR] Burst time must be greater than 0. \n");
+                     break;
+                  }
 
-            case 6:
-               printf("System Info\n");
-               system("pause");
-               system("cls");
-               break;
+                  printf("Memory required (KB, max %d): ", MEMORY_SIZE);
+                  scanf("%d", &memoryRequired);
+                  if(memoryRequired <= 0 || memoryRequired > MEMORY_SIZE){
+                     printf("[ERROR] Memory must be between 1 and &d KB. \n", MEMORY_SIZE);
+                     break;
+                  }
 
-            case 7:
-               return 0;
+                  createProcess(name, priority, burstTime, memoryRequired);
+                  system("pause");
+                  system("cls");
+                  break;
+               case 2:{
+                  // suspend process
 
-            default:
-               printf("Invalid choice\n");
-               system("pause");
-               system("cls");
-        }
-    }
+                  printf("\n=========================================================== \n");
+                  printf("SUSPEND A TASK ");
+                  printf("\n=========================================================== \n");
 
+                  if(processCount == 0){
+                     printf("[ERROR] No processes in the system. \n");
+                     break;
+                  }
+
+                  printf("\nEnter PID to suspend: ");
+                  scanf("%d", &pid);
+
+                  suspendProcess(pid);
+
+                  system("pause");
+                  system("cls");
+
+                  break;
+               }
+               case 3:
+                  // terminate process
+                  break;
+               case 4:
+                  // view detailed process information
+                  break;
+               case 5:
+                  // view process queue status 
+                  break;
+               case 6:
+                  // back to main menu
+                  break;
+               default:
+                  // invalid choice
+                  break;
+            }
+            // system("pause");
+            // system("cls");
+            break;
+         case 2:
+            // cpu schdeuling
+            break;
+         case 3:
+            // memory management 
+            break;
+         case 4:
+            // deadlock handling 
+            break;
+         case 5:
+            // system log
+            break;
+         case 6:  
+            // system information
+            break;
+         case 7: 
+            // exit
+            return 0;
+         default:
+            // invalid choice
+            break;
+      }
+
+   }
     return 0;
 }

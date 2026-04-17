@@ -1,25 +1,9 @@
 #ifndef MENU_H
 #define MENU_H
 
+#include "globals.h"
+#include "process.h"
 #include <stdio.h>
-
-// int get_menu_choice(int min, int max) {
-//    int choice;
-//    char buffer[10];
-    
-//     while(1) {
-//         printf("\nEnter choice: ", min, max);
-        
-//         if(fgets(buffer, sizeof(buffer), stdin) != NULL) {
-//             if(sscanf(buffer, "%d", &choice) == 1) {
-//                if(choice >= min && choice <= max) {
-//                   return choice;
-//                }
-//             }
-//         }
-//         printf("Invalid input. Please enter option %d to %d.\n", min, max);
-//     }
-// }
 
 int menu(){
 
@@ -28,24 +12,46 @@ int menu(){
    printf("==============================================\n");
    printf("SERC MINI - OS \nSMART EMERGENCY RESPONSE CENTRE\n");
    printf("==============================================\n\n");
-   // printf("SYSTEM STATUS");
-   // printf("==============================================\n\n");
 
    printf("[1] Process Management \n");
-   printf("[2] CBU Scheduling \n");
+   printf("[2] CPU Scheduling \n");
    printf("[3] Memory Management \n");
    printf("[4] Deadlock Handling \n");
    printf("[5] System Logs \n");
    printf("[6] System Information \n");
    printf("[7] Exit \n");
 
-   printf("Enter choice: ");
+   // printf("Enter choice: ");
 
-   // choice = get_menu_choice(1, 7);
-
-   scanf("%d", &choice);
+   choice = validateInput(1, 7);
 
    return choice;
+}
+
+int processMenu(){
+   
+   int choice;
+
+   printf("============================================================\n");
+   printf("PROCESS MANAGEMENT\n");
+   printf("============================================================\n\n");
+
+   // Show a process table of all the processes that are currently scheduled for processing 
+   printProcessTable();
+   printf("\n-----------------------------------------------------------\n");
+   printf("[1] Create New Emergency Task \n");
+   printf("[2] Suspend Process \n");
+   printf("[3] Terminate Process \n");
+   printf("[4] View Detailed Process Information \n");
+   printf("[5] View Process Queue Status \n");
+   printf("[6] Back to Main Menu \n");
+
+   // printf("Enter choice: ");
+
+   choice = validateInput(1, 6);
+
+   return choice;
+   
 }
 
 #endif
