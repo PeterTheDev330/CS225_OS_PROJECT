@@ -9,7 +9,7 @@
 int main(){
 
    // clearBuffer();
-   int pid;
+   static int pid;
    int choice;
    // clearBuffer();
 
@@ -38,9 +38,9 @@ int main(){
                   // clearBuffer();
                   // system("pause");
 
-                  printf("\n============================================================== \n");
+                  printf("\n================================================================== \n");
                   printf("CREATE EMERGENCY TASK ");
-                  printf("\n============================================================== \n");
+                  printf("\n================================================================== \n");
 
                   printf("1. Ambulance Dispatch \n2. Police Unit \n3. Fire Brigade \n");
                   printf("Enter Task Number: ");
@@ -75,9 +75,9 @@ int main(){
                case 2:{
                   // suspend process
 
-                  printf("\n=========================================================== \n");
+                  printf("\n=============================================================== \n");
                   printf("SUSPEND A TASK ");
-                  printf("\n=========================================================== \n");
+                  printf("\n=============================================================== \n");
 
                   if(processCount == 0){
                      printf("[ERROR] No processes in the system. \n");
@@ -95,20 +95,89 @@ int main(){
                   break;
                }
                case 3:
-                  // terminate process
+               // resume process
+                  printf("\n=============================================================== \n");
+                  printf("RESUME A TASK ");
+                  printf("\n=============================================================== \n");
+
+                  if(processCount == 0){
+                     printf("[ERROR] No processes in the system. \n");
+                     break;
+                  }
+
+                  printf("\nEnter PID to resume: ");
+                  scanf("%d", &pid);
+
+                  resumeProcess(pid);
+
+                  system("pause");
+                  system("cls");
+
                   break;
                case 4:
+                  // terminate process
+
+                  printf("\n=============================================================== \n");
+                  printf("TERMINATE A TASK ");
+                  printf("\n=============================================================== \n");
+
+                  if(processCount == 0){
+                     printf("[ERROR] No processes in the system. \n");
+                     break;
+                  }
+
+                  printf("\nEnter PID to terminate: ");
+                  scanf("%d", &pid);
+
+                  terminateProcess(pid);
+
+                  system("pause");
+                  system("cls");
+
+                  break;
+               case 5:{
                   // view detailed process information
+
+                  int pid;
+
+                  printf("\n=============================================================== \n");
+                  printf("DETAILED PROCESS DETAILS ");
+                  printf("\n=============================================================== \n");
+
+                  if(processCount == 0){
+                     printf("[ERROR] No process in the system.\n");
+                     break;
+                  }
+
+                  printf("Enter process PID: ");
+                  scanf("%d", &pid);
+                  while(getchar() != '\n');
+                  printf("----------------------------------------------------------------\n");
+
+                  viewDetails(pid);
+
+                  system("pause");
+                  system("cls");
+
                   break;
-               case 5:
+               case 6:{
                   // view process queue status 
+
+                  printf("\n=============================================================== \n");
+                  printf("READY PROCESS QUEUE ");
+                  printf("\n=============================================================== \n");
+
+                  viewProcessQueue();
+
                   break;
-               case 6:
+               }
+               case 7:
                   // back to main menu
                   break;
                default:
                   // invalid choice
                   break;
+               }
             }
             // system("pause");
             // system("cls");

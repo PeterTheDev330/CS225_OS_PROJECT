@@ -2,12 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "process.h"
-// #include "main.c"
 
 PCB processTable[MAX_PROCESSES];
 int processCount = 0;
-static int nextPID = 1;
-
+static int nextPID = 100;
 
 
 // These are called helper functions 
@@ -22,14 +20,14 @@ const char *getStateName(ProcessState state){
    }
 }
 
-int findProcess(int pid){
+int findProcess(int pidi){
    for(int i = 0; i < processCount; i++){
-      if(processTable[i].pid == pid){
+      if(processTable[i].pid == pidi){
          return i;
       }
-      return -1;           // implying not found
    }
-}
+   return -1;           // implying PID not found
+} 
 
 void taskName(int taskNumber, char *name, size_t nameSize){
    if(taskNumber == 1){
@@ -61,13 +59,12 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
 
    // Now, all PCB fields are assigned details 
    p -> pid = nextPID++;
-   // p -> pid = processCount + 1;
    strncpy(p -> name, name, 30);
-   p -> name[30] = '\0';
+   p -> name[29] = '\0';
    p -> state = READY;
    p -> priority = priority;
    p -> burstTime = burstTime;
-   p -> arrivalTime = processCount;
+   p -> arrivalTime = processCount + 1;
    p -> remainingTime = burstTime;
    p -> waitingTime = 0;
    p -> turnaroundTime = 0;
@@ -77,19 +74,19 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    processCount++;
 
    printf("\n[SUCCESS] Emergency Task created successfully. \n");
-   printf("=========================================================== \n");
-   printf(" PID   :  %d\n", p -> pid);
-   printf(" Name  :  %s\n", p -> name);
-   printf(" State :  %s\n", getStateName(p -> state));
-   printf(" Priority :  %d %s\n", p -> priority, 
-            p -> priority == 1 ? "(Critical)" : 
-            p -> priority == 2 ? "(High)" : 
-            p -> priority == 3 ? "(Medium)" : 
-            p -> priority == 4 ? "(Low)" : "(Minimal)");
-   printf(" Burst Time  :  %d ms\n", p -> burstTime);
-   printf(" Memory Needed  :  %d KB\n", p -> memoryRequired);
-   printf(" Arrival Order  :  %d\n", p -> arrivalTime);
-   printf("=========================================================== \n");
+   printf("=============================================================== \n");
+   printf(" PID   :  %d\n", p-> pid);
+   printf(" Name  :  %s\n", p-> name);
+   printf(" State :  %s\n", getStateName(p-> state));
+   printf(" Priority :  %d %s\n", p-> priority, 
+            p-> priority == 1 ? "(Critical)" : 
+            p-> priority == 2 ? "(High)" : 
+            p-> priority == 3 ? "(Medium)" : 
+            p-> priority == 4 ? "(Low)" : "(Minimal)");
+   printf(" Burst Time  :  %d ms\n", p-> burstTime);
+   printf(" Memory Needed  :  %d KB\n", p-> memoryRequired);
+   printf(" Arrival Order  :  %d\n", p-> arrivalTime);
+   printf("=============================================================== \n");
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
 
@@ -98,9 +95,9 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
 void suspendProcess(int pid){
 
    int i = findProcess(pid);
-   
+
    if(i == -1){
-      printf("\n[ERROR] No process found with PID %d: \n", pid);
+      printf("\n[ERROR] No process found with PID %d. \n", pid);
       return;
    }
 
@@ -121,33 +118,166 @@ void suspendProcess(int pid){
    printf("\n[SUCCESS] Process %d (%s) has been suspended.\n", p -> pid, p -> name);
 }
 
+void resumeProcess(int pid){
+
+   int i = findProcess(pid);
+
+   if(i == -1){
+      printf("\n[ERROR] No process found with PID %d. \n", pid);
+      return;
+   }
+
+   PCB *p = &processTable[i];
+
+   if(p -> state == READY){
+      printf("\n[ERROR] Process %d is already resumed and ready.\n", pid);
+      return;
+   } 
+
+   if(p -> state == TERMINATED){
+      printf("\n[ERROR] Process %d is already terminated.\n", pid);
+      return;
+   }
+
+   p -> state = READY;
+
+   printf("\n[SUCCESS] Process %d (%s) has been resumed.\n", p -> pid, p -> name);
+}
+
+void terminateProcess(int pid){
+
+   int i = findProcess(pid);
+
+   if(i == -1){
+      printf("\n[ERROR] No process found with PID %d. \n", pid);
+      return;
+   }
+
+   PCB *p = &processTable[i];
+
+   if(p -> state == TERMINATED){
+      printf("\n[ERROR] Process %d is already terminated.\n", pid);
+      return;
+   }
+
+   p -> state = TERMINATED;
+
+   printf("\n[SUCCESS] Process %d (%s) has been terminated.\n", p -> pid, p -> name);
+}
+
 void printProcessTable(){
    // printf("============================================================");
    printf("Current Processes: \n");
-   printf("------------------------------------------------------------\n");
+   printf("----------------------------------------------------------------\n");
    
    if(processCount == 0){
       printf("No proecsses in the system. \n");
-      printf("------------------------------------------------------------\n");
+      printf("----------------------------------------------------------------\n");
       return;
    }
 
    printf("\n");
-   printf("%-6s %-20s %-12s %-8s %-8s\n", "PID", "Name", "State", "Priority", "Burst (ms)");
-   printf("%-6s %-20s %-12s %-8s %-8s\n", "-----", "--------------------", "------------", "--------", "----------");
-   
+
+   printf("%-5s %-22s %-13s %-10s %-12s\n", "PID", "Name", "State", "Priority", "Burst (ms)");
+   printf("%-5s %-22s %-13s %-10s %-12s\n", "-----", "--------------------", "------------", "--------", "----------");
+      
    for(int i = 0; i < processCount; i++){
       PCB *p = &processTable[i];
 
       if(p -> state == TERMINATED) continue;
 
-      printf("%-6d %-13s %12s %-15d %-15d\n", 
+      printf("%-5d %-22s %-13s %-10d %-12d\n", 
          p -> pid, 
          p -> name,
          getStateName(p -> state),
          p -> priority,
          p -> burstTime
       );
+
    }
 
+
+}
+
+void viewDetails(int pid){
+   
+   int i = findProcess(pid);
+   if(i == -1){
+      printf("\n[ERROR] No process found with PID %d.\n", pid);
+      return;
+   }
+
+   PCB *p = &processTable[i];
+
+   //Now displaying every PCB field 
+
+   printf("PID                   : %d\n", p -> pid);
+   printf("Name                  : %s\n", p -> name);
+   printf("State                 : %s\n", getStateName(p -> state));
+   printf("Priority              : %d %s\n", p -> priority,
+         p -> priority == 1 ? "(Critical)"     :
+         p -> priority == 2 ? "(High)"         :
+         p -> priority == 3 ? "(Medium)"       : 
+         p -> priority == 4 ? "(Low)"          : "(Minimal)"
+   );
+   printf("Burst Time            : %d ms\n", p -> burstTime);
+   printf("Remaining Time        : %d ms\n", p -> remainingTime);
+   printf("Arrival Order         : %d\n", p -> arrivalTime);
+   printf("Waiting Time          : %d ms\n", p -> waitingTime);
+   printf("Turnaround Time       : %d ms\n", p -> turnaroundTime);
+   printf("Memoery Required      : %d KB\n", p -> memoryRequired);
+   printf("Memeory Block         : ");
+
+   // Here, we handled memory block, more cautiously 
+   if(p -> memoryBlockID == -1){
+      printf("\n[ERROR] Not Allocated.\n");
+   }else{
+      printf("Block %d\n", p -> memoryBlockID);
+   }
+
+   printf("================================================================\n");
+
+}
+
+void viewProcessQueue(){
+
+   // Count how many processes are in the READY state
+   int readyCount = 0;
+   for(int i = 0; i < processCount; i++){
+      if(processTable[i].state == READY){
+         readyCount++;
+      }
+   }
+
+   // Show that the queue is empty 
+   if(readyCount == 0){
+      printf("\nNo processes currently in the ready queue.\n");
+      printf("================================================================\n\n");
+      return;
+   }
+
+   printf("%-10s %-6s %-20s %-10s %-10s\n", "Position", "PID", "Name", "Priority", "Burst (ms)");
+   printf("%-10s %-6s %-20s %-10s %-10s\n", "--------", "-----", "------------------", "--------", "---------");
+
+   // Here, we print out only the processes that are in the READY state
+   int position = 1;
+   for(int i = 0; i < processCount; i++){
+      PCB *p = &processTable[i];
+
+      if(p -> state != READY) continue;
+
+      printf("%-10d %-6d %-20s %-10d %-10d\n", 
+            position, 
+            p -> pid,
+            p -> name,
+            p -> priority,
+            p -> burstTime
+      );
+
+      position++;
+   }
+
+   printf("================================================================\n\n");
+   printf("Processes waiting for CPU: %d\n\n", readyCount);
+   
 }

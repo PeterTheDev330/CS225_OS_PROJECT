@@ -41,14 +41,15 @@ int processMenu(){
    printf("\n-----------------------------------------------------------\n");
    printf("[1] Create New Emergency Task \n");
    printf("[2] Suspend Process \n");
-   printf("[3] Terminate Process \n");
-   printf("[4] View Detailed Process Information \n");
-   printf("[5] View Process Queue Status \n");
-   printf("[6] Back to Main Menu \n");
+   printf("[3] Resume Process \n");
+   printf("[4] Terminate Process \n");
+   printf("[5] View Detailed Process Information \n");
+   printf("[6] View Process Queue Status \n");
+   printf("[7] Back to Main Menu \n");
 
    // printf("Enter choice: ");
 
-   choice = validateInput(1, 6);
+   choice = validateInput(1, 7);
 
    return choice;
    
