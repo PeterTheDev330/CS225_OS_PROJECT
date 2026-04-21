@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g
 
-SRCS = main.c process.c scheduler.c memory.c logger.c
+SRCS = main.c process.c scheduling.c memory.c logger.c deadlock.c globals.c
 OBJS = $(SRCS:.c=.o)
 TARGET = serc_os
 

@@ -1,7 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "process.h"
+#include "logger.h"
 
 PCB processTable[MAX_PROCESSES];
 int processCount = 0;
@@ -89,6 +87,9 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    printf("=============================================================== \n");
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
+   char entry[100];
+   sprintf(entry, "Process %d (%s) created - state : READY", p -> pid, p -> name);
+   logEvent(entry);
 
 }
 
@@ -116,6 +117,11 @@ void suspendProcess(int pid){
    p -> state = WAITING;
 
    printf("\n[SUCCESS] Process %d (%s) has been suspended.\n", p -> pid, p -> name);
+
+   char entry[100];
+   sprintf(entry, "Process %d (%s) suspended - state : WAITING", p -> pid, p -> name);
+   logEvent(entry);
+
 }
 
 void resumeProcess(int pid){
@@ -142,6 +148,11 @@ void resumeProcess(int pid){
    p -> state = READY;
 
    printf("\n[SUCCESS] Process %d (%s) has been resumed.\n", p -> pid, p -> name);
+
+   char entry[100];
+   sprintf(entry, "Process %d (%s) resumed - state : READY", p -> pid, p -> name);
+   logEvent(entry);
+
 }
 
 void terminateProcess(int pid){
@@ -163,6 +174,11 @@ void terminateProcess(int pid){
    p -> state = TERMINATED;
 
    printf("\n[SUCCESS] Process %d (%s) has been terminated.\n", p -> pid, p -> name);
+
+   char entry[100];
+   sprintf(entry, "Process %d (%s) terminated", p -> pid, p -> name);
+   logEvent(entry);
+
 }
 
 void printProcessTable(){

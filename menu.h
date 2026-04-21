@@ -3,6 +3,7 @@
 
 #include "globals.h"
 #include "process.h"
+#include "logger.h"
 #include <stdio.h>
 
 int menu(){

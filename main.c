@@ -4,14 +4,17 @@
 #include "globals.h"
 #include "menu.h"
 #include "process.h"
-#include "process.c"
+// #include "process.c"
+#include "logger.h"
 
 int main(){
 
-   // clearBuffer();
+   initLog(); // The logger is started at this point, before anything else
+   // initMemory()  TO BE ADDED AFTER memory.c
+
    static int pid;
    int choice;
-   // clearBuffer();
+
 
    while(1) {
       // printf("\nPress any key to continue...\n");
@@ -64,7 +67,7 @@ int main(){
                   printf("Memory required (KB, max %d): ", MEMORY_SIZE);
                   scanf("%d", &memoryRequired);
                   if(memoryRequired <= 0 || memoryRequired > MEMORY_SIZE){
-                     printf("[ERROR] Memory must be between 1 and &d KB. \n", MEMORY_SIZE);
+                     printf("[ERROR] Memory must be between 1 and %d KB. \n", MEMORY_SIZE);
                      break;
                   }
 
@@ -193,12 +196,19 @@ int main(){
             break;
          case 5:
             // system log
+
+            viewLog();
+
+            system("pause");
+            system("cls");
+            
             break;
          case 6:  
             // system information
             break;
          case 7: 
             // exit
+            closeLog(); // Now, the logger is closed on exit more cleanly 
             return 0;
          default:
             // invalid choice
