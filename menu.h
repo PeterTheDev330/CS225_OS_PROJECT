@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "process.h"
 #include "logger.h"
+#include "memory.h"
 #include <stdio.h>
 
 int menu(){
@@ -40,6 +41,7 @@ int processMenu(){
    // Show a process table of all the processes that are currently scheduled for processing 
    printProcessTable();
    printf("\n-----------------------------------------------------------\n");
+
    printf("[1] Create New Emergency Task \n");
    printf("[2] Suspend Process \n");
    printf("[3] Resume Process \n");
@@ -54,6 +56,30 @@ int processMenu(){
 
    return choice;
    
+}
+
+int memoryMenu(){
+
+   int choice;
+
+   printf("==============================================\n");
+   printf("MEMORY MANAGEMENT \n");
+   printf("==============================================\n\n");
+
+   // Show a memory allocation table
+   printMemoryTable();
+   printf("\n-----------------------------------------------------------\n");
+
+   printf("[1] Allocate Memory \n");
+   printf("[2] Deallocate Memory \n");
+   printf("[3] View Fragmentation \n");
+   printf("[4] Back to Main Menu \n");
+
+   // printf("Enter choice: ");
+
+   choice = validateInput(1, 5);
+
+   return choice;
 }
 
 #endif

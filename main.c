@@ -4,13 +4,15 @@
 #include "globals.h"
 #include "menu.h"
 #include "process.h"
-// #include "process.c"
+#include "memory.h"
 #include "logger.h"
 
+
+//Command to compile is: gcc main.c process.c memory.c logger.c globals.c deadlock.c scheduling.c -o os
 int main(){
 
-   initLog(); // The logger is started at this point, before anything else
-   // initMemory()  TO BE ADDED AFTER memory.c
+   initLog();     // The logger is started at this point, before anything else
+   initMemory();  // The memory block is initialized here, only once
 
    static int pid;
    int choice;
@@ -30,7 +32,7 @@ int main(){
             int processChoice = processMenu();
 
             switch(processChoice){
-               case 1:
+               case 1:{
                   // create Process;
 
                   char name[30];
@@ -75,6 +77,7 @@ int main(){
                   system("pause");
                   system("cls");
                   break;
+               }
                case 2:{
                   // suspend process
 
@@ -97,7 +100,7 @@ int main(){
 
                   break;
                }
-               case 3:
+               case 3:{
                // resume process
                   printf("\n=============================================================== \n");
                   printf("RESUME A TASK ");
@@ -117,7 +120,8 @@ int main(){
                   system("cls");
 
                   break;
-               case 4:
+               }
+               case 4:{
                   // terminate process
 
                   printf("\n=============================================================== \n");
@@ -138,6 +142,7 @@ int main(){
                   system("cls");
 
                   break;
+               }
                case 5:{
                   // view detailed process information
 
@@ -163,6 +168,7 @@ int main(){
                   system("cls");
 
                   break;
+               }
                case 6:{
                   // view process queue status 
 
@@ -180,7 +186,6 @@ int main(){
                default:
                   // invalid choice
                   break;
-               }
             }
             // system("pause");
             // system("cls");
@@ -188,13 +193,85 @@ int main(){
          case 2:
             // cpu schdeuling
             break;
-         case 3:
+         case 3:{
             // memory management 
+
+            system("cls");
+
+            int memoryChoice = memoryMenu();
+
+            switch(memoryChoice){
+               case 1:{
+                  // allocate memory 
+
+                  int pid, strategy;
+
+                  system("cls");
+
+                  printf("\n================================================================== \n");
+                  printf("ALLOCATE MEMORY ");
+                  printf("\n================================================================== \n");
+
+                  if(processCount == 0){
+                     printf("\n[ERROR] No process in the system. \n");
+                     break;
+                  }
+
+                  // showing the process table so the user can easily see available PIDs
+                  printProcessTable();
+
+                  printf("Enter PID to allocate memory: ");
+                  scanf("%d", &pid);
+                  while(getchar() != '\n');
+
+                  // now, a process is searched to be allocated the memory requirements 
+                  int i = findProcess(pid);
+
+                  if(i == -1){
+                     printf("\n[ERROR] PID %d not found. \n", pid);
+                     break;
+                  }
+
+                  // show the available allocation strategies 
+                  printf("Select allocation strategy. \n");
+                  printf("\n1. First - Fit \n2. Best - Fit \n");
+                  printf("Enter choice: ");
+                  scanf("%d", &strategy);
+                  while(getchar() != '\n');
+
+                  if(strategy == 1){
+                     allocateMemory(pid, processTable[i].memoryRequired, FIRST_FIT);
+                  }else if(strategy == 2){
+                     allocateMemory(pid, processTable[i].memoryRequired, BEST_FIT);
+                  }else{
+                     printf("\n[ERROR] Invalid strategy choice. \n");
+                  }
+
+                  system("pause");
+                  system("cls");
+
+                  break;
+               }
+               case 2:
+                  // deallocate memory
+                  break;
+               case 3:
+                  // view fragmentation
+                  break;
+               case 4:
+                  // back to menu
+                  break;
+               default:
+                  // invalid choice
+                  break;
+            }
+
             break;
+         }
          case 4:
             // deadlock handling 
             break;
-         case 5:
+         case 5:{
             // system log
 
             viewLog();
@@ -203,6 +280,7 @@ int main(){
             system("cls");
             
             break;
+         }
          case 6:  
             // system information
             break;
