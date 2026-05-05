@@ -12,8 +12,8 @@ void printMemoryTable();         // done
 int firstFit(int memoryRequired);   // done
 int bestFit(int memoryRequired);    // done
 int allocateMemory(int pid, int memoryRequired, AllocationStrategy strategy);   // done
-void deallocateMemory(int pid);
-void calculateFragmentation();
+void deallocateMemory(int pid);     // done
+void calculateFragmentation();      // done
 
 
 #endif

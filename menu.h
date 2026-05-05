@@ -5,6 +5,7 @@
 #include "process.h"
 #include "logger.h"
 #include "memory.h"
+#include "scheduler.h"
 #include <stdio.h>
 
 int menu(){
@@ -53,6 +54,33 @@ int processMenu(){
    // printf("Enter choice: ");
 
    choice = validateInput(1, 7);
+
+   return choice;
+   
+}
+
+int schedulingMenu(){
+
+   int choice;
+
+   // show a table of all the processes that are ready to be  scheduled 
+   printSchedulerStatus();
+   printf("\n-----------------------------------------------------------\n");
+
+   printf("==============================================\n");
+   printf("CPU SCHEDULING \n");
+   printf("==============================================\n\n");
+
+   printf("\n-----------------------------------------------------------\n");
+
+   printf("[1] Load Process into Scheduler \n");
+   printf("[2] Run FCFS Scheduler \n");
+   printf("[3] Run Priority Scheduler \n");
+   printf("[4] Compare Both Algorithms \n");
+   printf("[5] View Scheduling Results \n");
+   printf("[6] Back to Main Menu \n");
+
+   choice = validateInput(1, 6);
 
    return choice;
    

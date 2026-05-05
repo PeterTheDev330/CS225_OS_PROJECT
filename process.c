@@ -1,5 +1,6 @@
 #include "process.h"
 #include "logger.h"
+#include "memory.h"
 
 PCB processTable[MAX_PROCESSES];
 int processCount = 0;
@@ -165,6 +166,11 @@ void terminateProcess(int pid){
    }
 
    PCB *p = &processTable[i];
+
+   // deallocate memory first if allocated
+   if(p -> memoryBlockID != -1){
+      deallocateMemory(pid);
+   }
 
    if(p -> state == TERMINATED){
       printf("\n[ERROR] Process %d is already terminated.\n", pid);

@@ -177,5 +177,103 @@ int allocateMemory(int pid, int memoryRequired, AllocationStrategy strategy){
    printf("=============================================================== \n\n");
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
+   logMemoryState();
+
    return blockIndex;
 }
+
+void deallocateMemory(int pid){
+
+   // checking that a process exists 
+   int processIndex = findProcess(pid);
+   if(processIndex == -1){
+      printf("\n[ERROR] No process found with PID %d. \n", pid);
+      return;
+   }
+
+   PCB *p = &processTable[processIndex];
+
+   // checking that process actually has memory allocated to it 
+   if(p -> memoryBlockID == -1){
+      printf("\n[ERROR] Process %d hsa no memory allocated. \n", pid);
+      return;
+   }
+
+   // now, get the block
+   int blockIndex = p -> memoryBlockID;
+   MemoryBlock *b = &memoryTable[blockIndex];
+
+   // finally, reset the memory block back to free
+   b -> isOccupied = 0;
+   b -> occupiedByPID = -1;
+   b -> freeSize = b -> totalSize;     // restore to full size
+
+   // also, the PCB is reset 
+   p -> memoryBlockID = -1;
+
+   // the event of deallocation is also logged 
+   char entry[100];
+   sprintf(entry, "Process %d (%s) deallocated Block %d.", pid, p -> name, blockIndex);
+   logEvent(entry);
+
+   // confirmation of deallocation is now confirmed 
+   printf("\n[SUCCESS] Memory deallocated successfully. \n");
+   printf("=============================================================== \n");
+   printf("Process   :  %d (%s)\n", pid, p -> name);
+   printf("Block Freed  :  %d\n", blockIndex);
+   printf("Memory Freed :  %d KB\n", b -> totalSize);
+   printf("=============================================================== \n\n");
+
+   logMemoryState();
+
+}
+
+void calculateFragmentation(){
+
+   int totalFree = 0, internalWaste = 0, freeBlockCount = 0, occupiedBlockCount = 0;
+
+   printf("================================================================\n");
+   printf("MEMORY TABLE \n");
+   printf("================================================================\n\n");
+
+   printf("%-8s %-12s %-12s %-12s %-15s\n", "Block", "Total (KB)", "Used (KB)", "Wasted (KB)", "Status");
+ 
+   printf("%-8s %-12s %-12s %-12s %-15s\n", "--------", "----------", "---------", "-----------", "-------------"); 
+   
+   for(int i = 0; i < memoryBlockCount; i++){
+      MemoryBlock *b = &memoryTable[i];
+
+      int usedSize = b -> totalSize - b -> freeSize;
+      int wastedSize = b -> isOccupied ? b -> freeSize : 0;
+
+      if(b -> isOccupied){
+         occupiedBlockCount++;
+         internalWaste += wastedSize;
+      }else{
+         freeBlockCount++;
+         totalFree += b -> freeSize;
+      }
+
+      printf("%-8d %-12d %-12d %-12d %-15s\n", 
+         b -> blockID,
+         b -> totalSize, 
+         usedSize,
+         wastedSize,
+         b -> isOccupied ? "OCCUPIED" : "FREE"
+      ); 
+   }
+
+   // deallocation summary 
+   printf("================================================================\n\n");
+   printf("Total Blocks : %d\n", memoryBlockCount);
+   printf("Occupied Blocks : %d\n", occupiedBlockCount);
+   printf("Free Blocks : %d\n", freeBlockCount);
+   printf("Total Freed Meory : %d\n", totalFree);
+   printf("Internal Fragmentation : %d KB wasted inside blocks. \n", internalWaste);
+   printf("================================================================\n\n");
+
+   // and now, the event is logged 
+   char entry[100];
+   sprintf(entry, "Fragmentation report: %d KB internal wasted across %d blocks", internalWaste, occupiedBlockCount);
+}
+

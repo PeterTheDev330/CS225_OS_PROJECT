@@ -1,7 +1,7 @@
 #include "logger.h"
 #include "process.h"
-// #include "memory.h"           NOT YET IMPLEMENETED
-// #include "Schedule.h"         NOT YET IMPLEMENETED
+#include "memory.h"         
+#include "scheduler.h"         
 
 // First, we create a file pointer that persists across all logger function calls
 static FILE *logFile = NULL;
@@ -59,8 +59,148 @@ void logEvent(const char *event){
    fflush(logFile);
 
 }
-void logMemoryState();
-void logSchedulingResults();
+
+void logMemoryState(){
+
+   // first, a check is done to ensure the file is open 
+   if(logFile == NULL){
+      printf("\n[ERROR] Log file is not open. \n");
+      return;
+   }
+
+   // now, the time stamp is retrieved 
+   time_t now = time(NULL);
+   struct tm *t = localtime(&now);
+   char timestamp[30];
+   strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", t);
+
+   // the header is written at this point 
+   fprintf(logFile, "\n[%s] MEMORY STATE SNAPSHOT \n", timestamp);
+   fprintf(logFile, "%-8s %-12s %-12s %-12s %-10s\n", "Block", "Total (KB)", "Free (KB)", "Status", "PID");
+   fprintf(logFile, "%-8s %-12s %-12s %-12s %-10s\n", "--------", "------------", "------------", "------------", "----------");
+
+   // each memory block is now written 
+   int totalFree =0;
+   int totalUsed = 0;
+
+   for(int i = 0; i < memoryBlockCount; i++){
+      MemoryBlock *b = &memoryTable[i];
+
+      if(b -> isOccupied){
+         totalUsed += b -> totalSize - b -> freeSize;
+      }else{
+         totalFree += b -> freeSize;
+      }
+
+      fprintf(logFile, "%-8d %-12d %-12d %-12s %-10d\n",
+         b -> blockID,
+         b -> totalSize,
+         b -> freeSize, 
+         b -> isOccupied ? "OCCUPIED" : "FREE",
+         b -> occupiedByPID
+      );
+
+      // and finally, a summary is written 
+      fprintf(logFile, "Total Memory : %d KB\n", MEMORY_SIZE);
+      fprintf(logFile, "Used Memory : %d KB\n", totalUsed);
+      fprintf(logFile, "Free Memory : %d KB\n", totalFree);
+      fprintf(logFile, "END OF MEMORY SNAPSHOT \n\n");
+
+      // and the log is flushed 
+      fflush(logFile);
+   }
+}
+
+void logSchedulingResults(){
+
+   // first, a check is done to ensure the file is open 
+   if(logFile == NULL){
+      printf("\n[ERROR] Log file is not open. \n");
+      return;
+   }
+
+   // here, a check is initated to check if there is anything in the log file
+   if(fcfsCount == 0 && priorityCount == 0){
+      return;
+   }
+
+   // now, the time stamp is retrieved 
+   time_t now = time(NULL);
+   struct tm *t = localtime(&now);
+   char timestamp[30];
+   strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", t);
+
+   // the header is written at this point 
+   fprintf(logFile, "\n[%s] MEMORY STATE SNAPSHOT \n", timestamp);
+
+   // FCFS results are written, if available 
+   if(fcfsCount > 0){
+      fprintf(logFile, "\nFCFS RESULTS \n");
+      fprintf(logFile, "%-6s %-20s %-8s %-12s %-15s\n", "PID", "Name", "Burst (ms)", "Wait (ms)", "Turnaround (ms)");
+      fprintf(logFile, "%-6s %-20s %-8s %-12s %-15s\n", "------", "--------------------", "--------", "------------", "---------------");
+  
+      for(int i = 0; i < fcfsCount; i++){
+         printf("%-6d %-20s %-8d %-12d %-15d\n",
+            fcfsResults[i].pid,
+            fcfsResults[i].name,
+            fcfsResults[i].burstTime,
+            fcfsResults[i].waitingTime,
+            fcfsResults[i].turnaroundTime
+         );
+      }
+
+      fprintf(logFile, "Avg Waiting Time : %.2f ms \n", calculateAvgWaiting(fcfsResults, fcfsCount));
+      fprintf(logFile, "Avg Turnaround Time : %.2f ms \n", calculateAvgTurnaround(fcfsResults, fcfsCount));
+      fprintf(logFile, "CPU Utilization : %.2f%% \n", calculateCPUUtilization(fcfsResults, fcfsCount));      
+   }
+
+      // Priority results are written, if available 
+   if(fcfsCount > 0){
+      fprintf(logFile, "PRIORITY RESULTS \n");
+      fprintf(logFile, "%-6s %-20s %-8s %-12s %-15s\n", "PID", "Name", "Burst (ms)", "Wait (ms)", "Turnaround (ms)");
+      fprintf(logFile, "%-6s %-20s %-8s %-12s %-15s\n", "------", "--------------------", "--------", "------------", "---------------");
+
+
+      for(int i = 0; i < priorityCount; i++){
+         fprintf(logFile, "%-6d %-20s %-8d %-12d %-15d\n",
+            priorityResults[i].pid,
+            priorityResults[i].name,
+            priorityResults[i].burstTime,
+            priorityResults[i].waitingTime,
+            priorityResults[i].turnaroundTime
+         );
+      }
+      
+      fprintf(logFile, "Avg Waiting Time : %.2f ms \n", calculateAvgWaiting(priorityResults, priorityCount));
+      fprintf(logFile, "Avg Turnaround Time : %.2f ms \n", calculateAvgTurnaround(priorityResults, priorityCount));
+      fprintf(logFile, "CPU Utilization : %.2f%% \n", calculateCPUUtilization(priorityResults, priorityCount));  
+   }
+
+   // comparison summary is written here, if both algorithms ran 
+   if(fcfsCount > 0 && priorityCount > 0){
+      float fcfsAvgWait = calculateAvgWaiting(fcfsResults, fcfsCount);
+      float prioAvgWait = calculateAvgWaiting(priorityResults, priorityCount);
+
+      fprintf(logFile, "\nCOMPARISON SUMMARY \n");
+      fprintf(logFile, "FCFS Avg Wait : %.2f ms \n", fcfsAvgWait);
+      fprintf(logFile, "Priority Avg Wait : %.2f ms \n", prioAvgWait);
+      fprintf(logFile, "Better : ");
+
+      if(fcfsAvgWait < prioAvgWait){
+         fprintf(logFile, "FCFS (Lower wait by %.2f ms) \n", prioAvgWait - fcfsAvgWait);
+      }else if(prioAvgWait < fcfsAvgWait){
+         fprintf(logFile, "Priority (Lower wait by %.2f ms) \n", fcfsAvgWait - prioAvgWait);
+      }else{
+         fprintf(logFile, "TIE \n");
+      }
+
+   }
+
+   fprintf(logFile, "END SCHEDULING SNAPSHOT \n\n");
+
+   // and finally, the log is flushed 
+   fflush(logFile);
+}
 
 void viewLog(){
 

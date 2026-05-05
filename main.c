@@ -5,10 +5,11 @@
 #include "menu.h"
 #include "process.h"
 #include "memory.h"
+#include "scheduler.h"
 #include "logger.h"
 
 
-//Command to compile is: gcc main.c process.c memory.c logger.c globals.c deadlock.c scheduling.c -o os
+//Command to compile is: gcc main.c process.c memory.c logger.c globals.c deadlock.c scheduler.c -o os
 int main(){
 
    initLog();     // The logger is started at this point, before anything else
@@ -74,8 +75,10 @@ int main(){
                   }
 
                   createProcess(name, priority, burstTime, memoryRequired);
+                  
                   system("pause");
                   system("cls");
+
                   break;
                }
                case 2:{
@@ -180,20 +183,110 @@ int main(){
 
                   break;
                }
-               case 7:
+               case 7:{
                   // back to main menu
                   break;
-               default:
+               }
+               default:{
                   // invalid choice
                   break;
+               }
             }
             // system("pause");
             // system("cls");
             break;
          case 2:
             // cpu schdeuling
+            system("cls");
+
+            int schedulingChoice = schedulingMenu();
+
+            switch(schedulingChoice){
+               case 1:{
+                  // load process into scheduler
+ 
+                  printf("\n================================================================\n");
+                  printf("LOAD PROCESSES ");
+                  printf("\n================================================================\n");
+
+                  loadProcesses();
+
+                  system("pause");
+                  system("cls");
+
+                  break;
+               }
+               case 2:{
+                  // run FCFS
+                  printf("\n================================================================\n");
+                  printf("FCFS SCHEDULING ");
+                  printf("\n================================================================\n");
+
+                  fcfsScheduling();
+
+                  system("pause");
+                  system("cls");
+                  
+                  break;
+               }
+               case 3:{
+                  // run Priorit 
+                  printf("\n================================================================\n");
+                  printf("PRIORITY SCHEDULING ");
+                  printf("\n================================================================\n");
+
+                  priorityScheduling();
+
+                  system("pause");
+                  system("cls");
+                  
+                  break;
+               }
+               case 4:{
+                  // compare algorithms
+
+                  printf("\n================================================================\n");
+                  printf("CPU SCHEDULING COMPARISON ");
+                  printf("\n================================================================\n");
+
+                  compareSchedulers();
+
+                  system("pause");
+                  system("cls");
+                  
+                  break;
+               }
+               case 5:{
+                  // view scheduling results 
+                  printf("\n================================================================\n");
+                  printf("SAVED SCHEDULING RESULTS ");
+                  printf("\n================================================================\n");
+
+                  printSchedulingResults();
+
+                  system("pause");
+                  system("cls");
+                  
+                  break;
+               }
+               case 6:{
+                  // back to main menu
+
+                  system("pause");
+                  system("cls");
+                  
+                  break;
+               }
+               default:{
+                  // invalid inputs
+
+                  break;
+               }
+            }
+
             break;
-         case 3:{
+
+         case 3:
             // memory management 
 
             system("cls");
@@ -252,26 +345,66 @@ int main(){
 
                   break;
                }
-               case 2:
+               case 2:{
                   // deallocate memory
+
+                  int pid; 
+
+                  system("cls");
+
+                  printf("\n================================================================== \n");
+                  printf("DEALLOCATE MEMORY ");
+                  printf("\n================================================================== \n");
+
+                  if(processCount == 0){
+                     printf("[ERROR] No process in the system. \n");
+                     break;
+                  }
+
+                  printMemoryTable();
+
+                  printf("Enter PID to deallocate: ");
+                  scanf("%d", &pid);
+                  while(getchar() != '\n');
+
+                  deallocateMemory(pid);
+
+                  system("pause");
+                  system("cls");
+
                   break;
-               case 3:
+
+               }
+               case 3:{
                   // view fragmentation
+                  system("cls");
+
+                  printf("\n================================================================== \n");
+                  printf("CALCULATE MEMORY FRAGMENTATION ");
+                  printf("\n================================================================== \n");
+
+                  calculateFragmentation();
+
+                  system("pause");
+                  system("cls");
+
                   break;
-               case 4:
+               }
+               case 4:{
                   // back to menu
                   break;
-               default:
+               }
+               default:{
                   // invalid choice
                   break;
-            }
+               }
 
             break;
          }
          case 4:
             // deadlock handling 
             break;
-         case 5:{
+         case 5:
             // system log
 
             viewLog();
@@ -280,7 +413,7 @@ int main(){
             system("cls");
             
             break;
-         }
+         
          case 6:  
             // system information
             break;
