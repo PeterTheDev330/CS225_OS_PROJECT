@@ -409,7 +409,7 @@ int main(){
                int deadlockChoice;
 
                do {
-                 deadlockMenu();
+                 deadlockChoice = deadlockMenu();
 
                switch(deadlockChoice) {
                   case 1:
