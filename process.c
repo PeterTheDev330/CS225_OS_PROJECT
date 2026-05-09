@@ -4,8 +4,11 @@
 
 PCB processTable[MAX_PROCESSES];
 int processCount = 0;
-static int nextPID = 100;
+static int nextPID = 101;
 
+// Global scheduler queue
+extern PCB schedulerQueue[MAX_PROCESSES];
+extern int schedulerCount;
 
 // These are called helper functions 
 const char *getStateName(ProcessState state){
@@ -45,6 +48,8 @@ void taskName(int taskNumber, char *name, size_t nameSize){
 
 void createProcess(char *name, int priority, int burstTime, int memoryRequired){
 
+   // printProcessTable();
+
    // First, verify that the table is not full
    if(processCount >= MAX_PROCESSES){
       printf("\n[ERROR] Could not create process. \n");
@@ -63,7 +68,7 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    p -> state = READY;
    p -> priority = priority;
    p -> burstTime = burstTime;
-   p -> arrivalTime = processCount + 1;
+   p -> arrivalTime = processCount;
    p -> remainingTime = burstTime;
    p -> waitingTime = 0;
    p -> turnaroundTime = 0;
@@ -72,8 +77,11 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
 
    processCount++;
 
+   schedulerQueue[schedulerCount] = processTable[processCount - 1];  // copy all the ready processes into scheduler queue
+   schedulerCount++;
+
    printf("\n[SUCCESS] Emergency Task created successfully. \n");
-   printf("=============================================================== \n");
+   printf("================================================================= \n");
    printf(" PID   :  %d\n", p-> pid);
    printf(" Name  :  %s\n", p-> name);
    printf(" State :  %s\n", getStateName(p-> state));
@@ -85,7 +93,7 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    printf(" Burst Time  :  %d ms\n", p-> burstTime);
    printf(" Memory Needed  :  %d KB\n", p-> memoryRequired);
    printf(" Arrival Order  :  %d\n", p-> arrivalTime);
-   printf("=============================================================== \n");
+   printf("================================================================= \n");
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
    char entry[100];
@@ -95,6 +103,8 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
 }
 
 void suspendProcess(int pid){
+
+   // printProcessTable();
 
    int i = findProcess(pid);
 
@@ -117,6 +127,19 @@ void suspendProcess(int pid){
 
    p -> state = WAITING;
 
+   for(int i = 0; i < schedulerCount; i++){
+      if(schedulerQueue[i].pid == pid){
+         for(int j = 0; j < schedulerCount;  j++){
+            schedulerQueue[j] = schedulerQueue[j + 1];
+         }
+
+         schedulerCount--;
+
+         break;
+         
+      }
+   }
+
    printf("\n[SUCCESS] Process %d (%s) has been suspended.\n", p -> pid, p -> name);
 
    char entry[100];
@@ -127,6 +150,8 @@ void suspendProcess(int pid){
 
 void resumeProcess(int pid){
 
+   // printProcessTable();
+   
    int i = findProcess(pid);
 
    if(i == -1){
@@ -148,15 +173,22 @@ void resumeProcess(int pid){
 
    p -> state = READY;
 
+   schedulerQueue[schedulerCount] = processTable[i];  // copy all the ready processes into scheduler queue
+   schedulerCount++;
+
    printf("\n[SUCCESS] Process %d (%s) has been resumed.\n", p -> pid, p -> name);
 
    char entry[100];
    sprintf(entry, "Process %d (%s) resumed - state : READY", p -> pid, p -> name);
    logEvent(entry);
 
+
+
 }
 
 void terminateProcess(int pid){
+
+   // printProcessTable();
 
    int i = findProcess(pid);
 
@@ -179,6 +211,19 @@ void terminateProcess(int pid){
 
    p -> state = TERMINATED;
 
+   for(int i = 0; i < schedulerCount; i++){
+      if(schedulerQueue[i].pid == pid){
+         for(int j = 0; j < schedulerCount - 1;  j++){
+            schedulerQueue[j] = schedulerQueue[j + 1];
+         }
+
+         schedulerCount--;
+
+         break;
+         
+      }
+   }
+
    printf("\n[SUCCESS] Process %d (%s) has been terminated.\n", p -> pid, p -> name);
 
    char entry[100];
@@ -187,14 +232,16 @@ void terminateProcess(int pid){
 
 }
 
+
+
 void printProcessTable(){
    // printf("============================================================");
    printf("Current Processes: \n");
-   printf("----------------------------------------------------------------\n");
+   printf("-----------------------------------------------------------------\n");
    
    if(processCount == 0){
-      printf("No proecsses in the system. \n");
-      printf("----------------------------------------------------------------\n");
+      printf("No processes in the system. \n");
+      printf("-----------------------------------------------------------------\n\n");
       return;
    }
 
@@ -217,6 +264,7 @@ void printProcessTable(){
       );
 
    }
+   printf("\n-----------------------------------------------------------------\n\n");
 
 
 }
@@ -232,7 +280,9 @@ void viewDetails(int pid){
    PCB *p = &processTable[i];
 
    //Now displaying every PCB field 
-
+   printf("\n-----------------------------------------------------------------\n");
+   printf("Process Details");
+   printf("\n-----------------------------------------------------------------\n");
    printf("PID                   : %d\n", p -> pid);
    printf("Name                  : %s\n", p -> name);
    printf("State                 : %s\n", getStateName(p -> state));
@@ -257,7 +307,7 @@ void viewDetails(int pid){
       printf("Block %d\n", p -> memoryBlockID);
    }
 
-   printf("================================================================\n");
+   printf("=================================================================\n");
 
 }
 
@@ -274,7 +324,7 @@ void viewProcessQueue(){
    // Show that the queue is empty 
    if(readyCount == 0){
       printf("\nNo processes currently in the ready queue.\n");
-      printf("================================================================\n\n");
+      printf("=================================================================\n\n");
       return;
    }
 
@@ -299,7 +349,7 @@ void viewProcessQueue(){
       position++;
    }
 
-   printf("================================================================\n\n");
+   printf("=================================================================\n\n");
    printf("Processes waiting for CPU: %d\n\n", readyCount);
    
 }

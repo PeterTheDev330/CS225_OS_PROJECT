@@ -12,9 +12,9 @@ int menu(){
 
    int choice;
 
-   printf("==============================================\n");
+   printf("=================================================================\n");
    printf("SERC MINI - OS \nSMART EMERGENCY RESPONSE CENTRE\n");
-   printf("==============================================\n\n");
+   printf("=================================================================\n\n");
 
    printf("[1] Process Management \n");
    printf("[2] CPU Scheduling \n");
@@ -35,13 +35,13 @@ int processMenu(){
    
    int choice;
 
-   printf("============================================================\n");
+   printf("=================================================================\n");
    printf("PROCESS MANAGEMENT\n");
-   printf("============================================================\n\n");
+   printf("=================================================================\n\n");
 
    // Show a process table of all the processes that are currently scheduled for processing 
    printProcessTable();
-   printf("\n-----------------------------------------------------------\n");
+   // printf("\n-----------------------------------------------------------------\n\n");
 
    printf("[1] Create New Emergency Task \n");
    printf("[2] Suspend Process \n");
@@ -63,22 +63,20 @@ int schedulingMenu(){
 
    int choice;
 
+   printf("=================================================================\n");
+   printf("CPU SCHEDULING \n");
+   printf("=================================================================\n\n");
+
    // show a table of all the processes that are ready to be  scheduled 
    printSchedulerStatus();
-   printf("\n-----------------------------------------------------------\n");
+   printf("\n-----------------------------------------------------------------\n\n");
 
-   printf("==============================================\n");
-   printf("CPU SCHEDULING \n");
-   printf("==============================================\n\n");
-
-   printf("\n-----------------------------------------------------------\n");
-
-   printf("[1] Load Process into Scheduler \n");
-   printf("[2] Run FCFS Scheduler \n");
-   printf("[3] Run Priority Scheduler \n");
-   printf("[4] Compare Both Algorithms \n");
-   printf("[5] View Scheduling Results \n");
-   printf("[6] Back to Main Menu \n");
+   // printf("[1] Load Process into Scheduler \n");
+   printf("[1] Run FCFS Scheduler \n");
+   printf("[2] Run Priority Scheduler \n");
+   printf("[3] Compare Both Algorithms \n");
+   printf("[4] View Scheduling Results \n");
+   printf("[5] Back to Main Menu \n");
 
    choice = validateInput(1, 6);
 
@@ -90,13 +88,13 @@ int memoryMenu(){
 
    int choice;
 
-   printf("==============================================\n");
+   printf("=================================================================\n");
    printf("MEMORY MANAGEMENT \n");
-   printf("==============================================\n\n");
+   printf("=================================================================\n\n");
 
    // Show a memory allocation table
    printMemoryTable();
-   printf("\n-----------------------------------------------------------\n");
+   printf("\n-----------------------------------------------------------------\n\n");
 
    printf("[1] Allocate Memory \n");
    printf("[2] Deallocate Memory \n");
@@ -110,4 +108,25 @@ int memoryMenu(){
    return choice;
 }
 
+
+int logMenu(){
+
+   int choice;
+
+   printf("=================================================================\n");
+   printf("SYSTEM LOG \n");
+   printf("=================================================================\n\n");
+
+   printf("\n-----------------------------------------------------------------\n\n");
+
+   printf("[1] View System Log \n");
+   printf("[2] Clear System Log \n");
+   printf("[3] Back to Main Menu \n");
+
+   // printf("Enter choice: ");
+
+   choice = validateInput(1, 3);
+
+   return choice;
+}
 #endif

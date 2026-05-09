@@ -10,6 +10,7 @@
 #define MEMORY_SIZE 1024 // in kb
 #define MAX_MEMORY_BLOCKS 10
 #define LOG_FILE "serc_log.txt"
+#define SCHEDULING_SPEED 1000    // millisecond per burst unit
 
 // Process states
 typedef enum{

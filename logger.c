@@ -26,10 +26,10 @@ void initLog(){
 
    // Write the time session header
    fprintf(logFile, "\n");
-   fprintf(logFile, "==============================================\n");
+   fprintf(logFile, "=================================================================\n");
    fprintf(logFile, "SERC MINI - OS \nSMART EMERGENCY RESPONSE CENTRE\n");
    fprintf(logFile, "Date / Time : %s\n", timestamp);
-   fprintf(logFile, "==============================================\n\n");
+   fprintf(logFile, "=================================================================\n\n");
 
    // Now, this information has to be flushed to the momery immediately 
    fflush(logFile);
@@ -213,9 +213,9 @@ void viewLog(){
       return;
    }
 
-   printf("==============================================\n");
+   printf("=================================================================\n");
    printf("SYSTEM LOG\n");
-   printf("==============================================\n\n");
+   printf("=================================================================\n\n");
 
    // Here, we read and print every line
    char line[256];
@@ -231,8 +231,40 @@ void viewLog(){
       printf("\nLog file is empty. \n");
    }
 
-   printf("\n==============================================\n\n");
+   printf("\n=================================================================\n\n");
    fclose(readFile);
+
+}
+
+void clearLog(){
+   // Here, we read and print every line
+   char line[256];
+   int lineCount = 0;
+
+   // Open the log file in read mode
+   FILE *readFile = fopen(LOG_FILE, "r");
+
+   // Check if the file opened successfully
+   if(logFile == NULL){
+      printf("[ERROR] Could not open log file: %s\n", LOG_FILE);
+      return;
+   }
+
+   while(fgets(line, sizeof(line), readFile) != NULL){
+      lineCount++; 
+   }
+
+   // In cases where the log file is empty, it is handled here
+   if(lineCount == 0){
+      printf("\n[MESSAGE] Log file is aleady empty. \n");
+   }else{
+      // Open the log file in append mode
+      logFile = fopen(LOG_FILE, "w");
+      printf("\n[SUCCESS] Log file cleared successfully. \n");
+   }
+
+   // // Now, this information has to be flushed to the memory immediately 
+   fflush(logFile);
 
 }
 
@@ -252,10 +284,10 @@ void closeLog(){
 
    // Write the closing time session footer
    fprintf(logFile, "\n");
-   fprintf(logFile, "==============================================\n");
+   fprintf(logFile, "=================================================================\n");
    fprintf(logFile, "SERC MINI - OS \nSMART EMERGENCY RESPONSE CENTRE\n");
    fprintf(logFile, "Date / Time : %s\n", timestamp);
-   fprintf(logFile, "==============================================\n\n");
+   fprintf(logFile, "=================================================================\n\n");
 
    // Now, this information has to be flushed to the momery immediately 
    fflush(logFile);

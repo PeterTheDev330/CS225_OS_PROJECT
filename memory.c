@@ -33,9 +33,9 @@ void initMemory(){
 
 void printMemoryTable(){
 
-   printf("================================================================\n");
+   printf("=================================================================\n");
    printf("MEMORY TABLE \n");
-   printf("================================================================\n\n");
+   printf("=================================================================\n\n");
    printf("%-8s %-12s %-12s %-12s %-10s \n",
       "Block", "Total (KB)", "Free (KB)", "Status", "PID"
    );
@@ -67,11 +67,11 @@ void printMemoryTable(){
    }
 
       // Now, printing out the summary footer 
-   printf("================================================================\n");
+   printf("=================================================================\n");
    printf("Total Memory : %d KB \n", MEMORY_SIZE);
    printf("Used Memory : %d KB \n", totalUsed);
    printf("Free Memory : %d KB \n", totalFree);
-   printf("================================================================\n");
+   printf("=================================================================\n");
 
 }
 
@@ -167,17 +167,17 @@ int allocateMemory(int pid, int memoryRequired, AllocationStrategy strategy){
 
    // a confirmation to the user that the allocation was successful is outputed 
    printf("\n[SUCCESS] Memory allocated successfully. \n");
-   printf("=============================================================== \n");
+   printf("================================================================= \n");
    printf("Process   :  %d (%s)\n", pid, p -> name);
    printf("Block Assigned  :  %d\n", blockIndex);
    printf("Block Size :  %d KB\n", b -> totalSize);
    printf("Memory Used :  %d KB\n", memoryRequired);
    printf("Memory Remaining :  %d KB\n", b -> freeSize);
    printf("Strategy Used : %s\n", strategy == FIRST_FIT ? "First - Fit" : "Best - Fit");
-   printf("=============================================================== \n\n");
+   printf("================================================================= \n\n");
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
-   logMemoryState();
+   // logMemoryState();
 
    return blockIndex;
 }
@@ -218,13 +218,13 @@ void deallocateMemory(int pid){
 
    // confirmation of deallocation is now confirmed 
    printf("\n[SUCCESS] Memory deallocated successfully. \n");
-   printf("=============================================================== \n");
+   printf("================================================================= \n");
    printf("Process   :  %d (%s)\n", pid, p -> name);
    printf("Block Freed  :  %d\n", blockIndex);
    printf("Memory Freed :  %d KB\n", b -> totalSize);
-   printf("=============================================================== \n\n");
+   printf("================================================================ \n\n");
 
-   logMemoryState();
+   // logMemoryState();
 
 }
 
@@ -232,9 +232,9 @@ void calculateFragmentation(){
 
    int totalFree = 0, internalWaste = 0, freeBlockCount = 0, occupiedBlockCount = 0;
 
-   printf("================================================================\n");
+   printf("=================================================================\n");
    printf("MEMORY TABLE \n");
-   printf("================================================================\n\n");
+   printf("=================================================================\n\n");
 
    printf("%-8s %-12s %-12s %-12s %-15s\n", "Block", "Total (KB)", "Used (KB)", "Wasted (KB)", "Status");
  
@@ -264,13 +264,13 @@ void calculateFragmentation(){
    }
 
    // deallocation summary 
-   printf("================================================================\n\n");
+   printf("=================================================================\n\n");
    printf("Total Blocks : %d\n", memoryBlockCount);
    printf("Occupied Blocks : %d\n", occupiedBlockCount);
    printf("Free Blocks : %d\n", freeBlockCount);
    printf("Total Freed Meory : %d\n", totalFree);
    printf("Internal Fragmentation : %d KB wasted inside blocks. \n", internalWaste);
-   printf("================================================================\n\n");
+   printf("=================================================================\n\n");
 
    // and now, the event is logged 
    char entry[100];

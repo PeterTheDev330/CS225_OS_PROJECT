@@ -8,20 +8,15 @@
 #include "scheduler.h"
 #include "logger.h"
 
-
-//Command to compile is: gcc main.c process.c memory.c logger.c globals.c deadlock.c scheduler.c -o os
 int main(){
 
-   initLog();     // The logger is started at this point, before anything else
-   initMemory();  // The memory block is initialized here, only once
+   initLog();     // The logger is started at this point, before anything else.
+   initMemory();  // The memory block is initialized here, only once.
 
    static int pid;
    int choice;
 
-
-   while(1) {
-      // printf("\nPress any key to continue...\n");
-      // clearBuffer();
+   while(1){
 
       choice = menu();
 
@@ -29,7 +24,7 @@ int main(){
          case 1:
             // process management
             system("cls");
-            // clearBuffer();
+
             int processChoice = processMenu();
 
             switch(processChoice){
@@ -38,17 +33,16 @@ int main(){
 
                   char name[30];
                   int taskNumber, priority, burstTime, memoryRequired;
-                  
-                  // printf("Process Management\n");
+
                   system("cls");
-                  // clearBuffer();
-                  // system("pause");
 
-                  printf("\n================================================================== \n");
+                  
+
+                  printf("\n================================================================= \n");
                   printf("CREATE EMERGENCY TASK ");
-                  printf("\n================================================================== \n");
-
-                  printf("1. Ambulance Dispatch \n2. Police Unit \n3. Fire Brigade \n");
+                  printf("\n================================================================= \n\n");
+                  printProcessTable();
+                  printf("1. Ambulance Dispatch \n2. Police Unit \n3. Fire Brigade \n\n");
                   printf("Enter Task Number: ");
                   scanf("%d", &taskNumber);
                   taskName(taskNumber, name, sizeof(name));
@@ -79,14 +73,17 @@ int main(){
                   system("pause");
                   system("cls");
 
+                  // processChoice = processMenu();
+
                   break;
                }
                case 2:{
                   // suspend process
+                  system("cls");
 
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
                   printf("SUSPEND A TASK ");
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
 
                   if(processCount == 0){
                      printf("[ERROR] No processes in the system. \n");
@@ -105,9 +102,11 @@ int main(){
                }
                case 3:{
                // resume process
-                  printf("\n=============================================================== \n");
+                  system("cls");
+
+                  printf("\n================================================================= \n");
                   printf("RESUME A TASK ");
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
 
                   if(processCount == 0){
                      printf("[ERROR] No processes in the system. \n");
@@ -127,9 +126,11 @@ int main(){
                case 4:{
                   // terminate process
 
-                  printf("\n=============================================================== \n");
+                  system("cls");
+
+                  printf("\n================================================================= \n");
                   printf("TERMINATE A TASK ");
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
 
                   if(processCount == 0){
                      printf("[ERROR] No processes in the system. \n");
@@ -148,22 +149,27 @@ int main(){
                }
                case 5:{
                   // view detailed process information
+                  system("cls");
 
                   int pid;
 
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
                   printf("DETAILED PROCESS DETAILS ");
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
 
                   if(processCount == 0){
                      printf("[ERROR] No process in the system.\n");
                      break;
                   }
+                  printProcessTable();
+                  printf("-----------------------------------------------------------------\n");
 
                   printf("Enter process PID: ");
                   scanf("%d", &pid);
                   while(getchar() != '\n');
-                  printf("----------------------------------------------------------------\n");
+                  printf("-----------------------------------------------------------------\n");
+
+                  system("cls");
 
                   viewDetails(pid);
 
@@ -174,17 +180,23 @@ int main(){
                }
                case 6:{
                   // view process queue status 
+                  system("cls");
 
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
                   printf("READY PROCESS QUEUE ");
-                  printf("\n=============================================================== \n");
+                  printf("\n================================================================= \n");
 
                   viewProcessQueue();
+
+                  system("pause");
+                  system("cls");
 
                   break;
                }
                case 7:{
                   // back to main menu
+                  system("cls");
+
                   break;
                }
                default:{
@@ -192,8 +204,7 @@ int main(){
                   break;
                }
             }
-            // system("pause");
-            // system("cls");
+
             break;
          case 2:
             // cpu schdeuling
@@ -203,24 +214,13 @@ int main(){
 
             switch(schedulingChoice){
                case 1:{
-                  // load process into scheduler
- 
-                  printf("\n================================================================\n");
-                  printf("LOAD PROCESSES ");
-                  printf("\n================================================================\n");
+                  // run FCFS
 
-                  loadProcesses();
-
-                  system("pause");
                   system("cls");
 
-                  break;
-               }
-               case 2:{
-                  // run FCFS
-                  printf("\n================================================================\n");
+                  printf("\n=================================================================\n");
                   printf("FCFS SCHEDULING ");
-                  printf("\n================================================================\n");
+                  printf("\n=================================================================\n");
 
                   fcfsScheduling();
 
@@ -229,11 +229,14 @@ int main(){
                   
                   break;
                }
-               case 3:{
+               case 2:{
                   // run Priorit 
-                  printf("\n================================================================\n");
+
+                  system("cls");
+
+                  printf("\n=============================================================================\n");
                   printf("PRIORITY SCHEDULING ");
-                  printf("\n================================================================\n");
+                  printf("\n=============================================================================\n");
 
                   priorityScheduling();
 
@@ -242,12 +245,14 @@ int main(){
                   
                   break;
                }
-               case 4:{
+               case 3:{
                   // compare algorithms
 
-                  printf("\n================================================================\n");
+                  system("cls");
+
+                  printf("\n=================================================================\n");
                   printf("CPU SCHEDULING COMPARISON ");
-                  printf("\n================================================================\n");
+                  printf("\n=================================================================\n");
 
                   compareSchedulers();
 
@@ -256,11 +261,14 @@ int main(){
                   
                   break;
                }
-               case 5:{
+               case 4:{
                   // view scheduling results 
-                  printf("\n================================================================\n");
+
+                  system("cls");
+
+                  printf("\n=================================================================\n");
                   printf("SAVED SCHEDULING RESULTS ");
-                  printf("\n================================================================\n");
+                  printf("\n=================================================================\n");
 
                   printSchedulingResults();
 
@@ -269,10 +277,10 @@ int main(){
                   
                   break;
                }
-               case 6:{
+               case 5:{
                   // back to main menu
 
-                  system("pause");
+                  // system("pause");
                   system("cls");
                   
                   break;
@@ -301,9 +309,9 @@ int main(){
 
                   system("cls");
 
-                  printf("\n================================================================== \n");
+                  printf("\n================================================================= \n");
                   printf("ALLOCATE MEMORY ");
-                  printf("\n================================================================== \n");
+                  printf("\n================================================================= \n");
 
                   if(processCount == 0){
                      printf("\n[ERROR] No process in the system. \n");
@@ -322,12 +330,16 @@ int main(){
 
                   if(i == -1){
                      printf("\n[ERROR] PID %d not found. \n", pid);
+
+                     system("pause");
+                     system("cls");
+
                      break;
                   }
 
                   // show the available allocation strategies 
-                  printf("Select allocation strategy. \n");
-                  printf("\n1. First - Fit \n2. Best - Fit \n");
+                  printf("\nSelect allocation strategy. \n");
+                  printf("\n1. First - Fit \n2. Best - Fit \n\n");
                   printf("Enter choice: ");
                   scanf("%d", &strategy);
                   while(getchar() != '\n');
@@ -352,9 +364,9 @@ int main(){
 
                   system("cls");
 
-                  printf("\n================================================================== \n");
+                  printf("\n================================================================= \n");
                   printf("DEALLOCATE MEMORY ");
-                  printf("\n================================================================== \n");
+                  printf("\n================================================================= \n");
 
                   if(processCount == 0){
                      printf("[ERROR] No process in the system. \n");
@@ -379,9 +391,9 @@ int main(){
                   // view fragmentation
                   system("cls");
 
-                  printf("\n================================================================== \n");
+                  printf("\n================================================================= \n");
                   printf("CALCULATE MEMORY FRAGMENTATION ");
-                  printf("\n================================================================== \n");
+                  printf("\n================================================================= \n");
 
                   calculateFragmentation();
 
@@ -392,6 +404,10 @@ int main(){
                }
                case 4:{
                   // back to menu
+
+                  // system("pause");
+                  system("cls");
+
                   break;
                }
                default:{
@@ -406,12 +422,45 @@ int main(){
             break;
          case 5:
             // system log
-
-            viewLog();
-
-            system("pause");
             system("cls");
-            
+
+            int choice = logMenu();
+
+            switch(choice){
+               case 1:{
+                  system("cls");
+
+                  viewLog();
+
+                  system("pause");
+                  system("cls");
+
+                  break;
+               }
+               case 2:{
+                  system("cls");
+
+                  clearLog();
+
+                  system("pause");
+                  system("cls");
+
+                  break;
+               }
+               case 3:{
+                  system("cls");
+
+                  // back to main menu
+                  break;
+               }
+               default:{
+                  // invalid choices 
+
+                  break;
+               }
+
+            }
+
             break;
          
          case 6:  
