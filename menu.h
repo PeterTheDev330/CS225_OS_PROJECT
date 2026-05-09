@@ -70,7 +70,7 @@ int schedulingMenu(){
 
    // show a table of all the processes that are ready to be  scheduled 
    printSchedulerStatus();
-   printf("\n-----------------------------------------------------------------\n\n");
+   // printf("\n-----------------------------------------------------------------\n\n");
 
    // printf("[1] Load Process into Scheduler \n");
    printf("[1] Run FCFS Scheduler \n");
@@ -113,9 +113,9 @@ int deadlockMenu(){
 
    int choice;
 
-   printf("==============================================\n");
+   printf("=================================================================\n");
    printf("DEADLOCK HANDLING\n");
-   printf("==============================================\n\n");
+   printf("=================================================================\n\n");
 
    printf("[1] Detect Deadlock \n");
    printf("[2] Prevent Deadlock \n");
@@ -136,7 +136,7 @@ int logMenu(){
    printf("SYSTEM LOG \n");
    printf("=================================================================\n\n");
 
-   printf("\n-----------------------------------------------------------------\n\n");
+   // printf("\n-----------------------------------------------------------------\n\n");
 
    printf("[1] View System Log \n");
    printf("[2] Clear System Log \n");

@@ -190,7 +190,7 @@ void priorityScheduling(){
    // the tasks are sorted by priority (buble sort, 1 = highest)
    for(int i = 0; i < count - 1; i++){
       for(int j = 0; j < count - i - 1; j++){
-         if(queue[i].priority > queue[j + i].priority){
+         if(queue[j].priority > queue[j + 1].priority){
             PCB temp = queue[j];
             queue[j] = queue[j + 1];
             queue[j + 1] = temp;
@@ -198,36 +198,12 @@ void priorityScheduling(){
       }
    }
 
+
    // the metrics are now calculated 
    int currentTime = 0;
    priorityCount = count;
 
    for(int i = 0; i < count; i++){
-      // // waiting time
-      // queue[i].waitingTime = currentTime - queue[i].arrivalTime;
-      // if(queue[i].waitingTime < 0) queue[i].waitingTime = 0;
-
-      // // turnaround time
-      // queue[i].turnaroundTime = queue[i].waitingTime + queue[i].burstTime;
-
-      // // clock simulation 
-      // currentTime += queue[i].burstTime;
-
-      // // finally, store the results 
-      // priorityResults[i].pid = queue[i].pid;
-      // strncpy(priorityResults[i].name, queue[i].name, 29);
-      // priorityResults[i].burstTime = queue[i].burstTime;
-      // priorityResults[i].arrivalTime = queue[i].arrivalTime;
-      // priorityResults[i].waitingTime = queue[i].waitingTime;
-      // priorityResults[i].turnaroundTime = queue[i].turnaroundTime;
-
-      // // now, updating the actual process states to TERMINATED
-      // int idx = findProcess(queue[i].pid);
-      // if(idx != -1){
-      //    processTable[idx].waitingTime = queue[i].waitingTime;
-      //    processTable[idx].turnaroundTime = queue[i].turnaroundTime;
-      //    processTable[idx].state = TERMINATED;
-      // }
 
       // showing the scheduling starting 
       printf("\n[CPU] Running PID %d (%s) ... \n", queue[i].pid, queue[i].name);
@@ -289,7 +265,7 @@ void priorityScheduling(){
    printf("%-6s %-20s %-8s %-10s %-12s %-15s\n", "------", "--------------------", "--------", "-------", "----------", "----------------");
 
    for(int i = 0; i < priorityCount; i++){
-      printf("%-6d %-20s %-8d %-10d%-12d %-15d\n",
+      printf("%-6d %-20s %-8d %-10d %-12d %-15d\n",
          priorityResults[i].pid,
          priorityResults[i].name,
          priorityResults[i].burstTime,
@@ -339,11 +315,13 @@ float calculateCPUUtilization(SchedulingResult results[], int count){
       totalBurst += results[i].burstTime;
    }
 
-   for(int i = 0; i < count; i++){
-      if(results[i].turnaroundTime > totalTime){
-         totalTime = results[i].turnaroundTime;
-      }
-   }
+   // for(int i = 0; i < count; i++){
+   //    if(results[i].turnaroundTime > totalTime){
+   //       totalTime = results[i].turnaroundTime;
+   //    }
+   // }
+
+   totalTime = totalBurst;
 
    if(totalTime == 0) return 0.0;
 
@@ -408,8 +386,9 @@ void printSchedulingResults(){
    // now, FCFS results are displayed, if available
    if(fcfsCount > 0){
       printf("\nFCFS RESULTS \n");
+      printf("\n-----------------------------------------------------------------------------\n");
       printf("%-8s %-22s %-10s %-14s %-17s\n", "PID", "Name", "Burst (ms)", "Wait (ms)", "Turnaround (ms)");
-      printf("%-6s %-20s %-8s %-12s %-15s\n", "-------", "--------------------", "-------", "----------", "--------------");
+      printf("%-8s %-22s %-10s %-14s %-17s\n", "-------", "--------------------", "-------", "----------", "--------------");
 
       for(int i = 0; i < fcfsCount; i++){
          printf("%-8d %-22s %-10d %-14d %-17d\n", 
@@ -421,21 +400,22 @@ void printSchedulingResults(){
          );
       }
 
-      printf("=================================================================\n");
+      printf("=============================================================================\n");
       printf("Avg Waiting Time : %.2f ms \n", calculateAvgWaiting(fcfsResults, fcfsCount));
       printf("Avg Turnaround Time : %.2f ms \n", calculateAvgTurnaround(fcfsResults, fcfsCount));
       printf("CPU Utilization : %.2f%% \n", calculateCPUUtilization(fcfsResults, fcfsCount));
-      printf("=================================================================\n");
+      printf("=============================================================================\n");
    }
 
    //then, Priority results are displayed, if any 
    if(priorityCount > 0){
-      printf("\nPRIORITY RESULTS \n");
-      printf("%-6s %-20s %-8s %-12s %-15s\n", "PID", "Name", "Burst (ms)", "Wait (ms)", "Turnaround (ms)");
-      printf("%-6s %-20s %-8s %-12s %-15s\n", "-------", "--------------------", "-------", "----------", "--------------");
+      printf("\nPRIORITY RESULTS");
+      printf("\n-----------------------------------------------------------------------------\n");
+      printf("%-8s %-22s %-12s %-14s %-17s\n", "PID", "Name", "Burst (ms)", "Wait (ms)", "Turnaround (ms)");
+      printf("%-8s %-22s %-12s %-14s %-17s\n", "-------", "--------------------", "----------", "----------", "----------------");
 
       for(int i = 0; i < priorityCount; i++){
-         printf("%-6d %-20s %-8d %-12d %-15d\n",
+         printf("%-8d %-22s %-12d %-14d %-17d\n",
             priorityResults[i].pid,
             priorityResults[i].name,
             priorityResults[i].burstTime,
@@ -444,11 +424,11 @@ void printSchedulingResults(){
          );
       }
 
-      printf("=================================================================\n");
+      printf("=============================================================================\n");
       printf("Avg Waiting Time : %.2f ms \n", calculateAvgWaiting(priorityResults, priorityCount));
       printf("Avg Turnaround Time : %.2f ms \n", calculateAvgTurnaround(priorityResults, priorityCount));
       printf("CPU Utilization : %.2f%% \n", calculateCPUUtilization(priorityResults, priorityCount));
-      printf("=================================================================\n");
+      printf("=============================================================================\n");
 
    }
 }
@@ -545,7 +525,7 @@ void compareSchedulers(){
 
    // first step is to check that the processes are loaded 
    if(schedulerCount == 0){
-      printf("\n[ERROR] No process(es) loaded. Select Load Processes first. \n");
+      printf("\n[ERROR] No process(es) staged of scheduling. \n");
       return;
    }
 
@@ -560,10 +540,10 @@ void compareSchedulers(){
    // printf("CPU SCHEDULING COMPARISON ");
    // printf("\n================================================================\n");
    printf("Process(es) Scheduled : %d\n" , schedulerCount);
-   printf("\n-----------------------------------------------------------------\n");
+   printf("\n-----------------------------------------------------------------------------------------------\n");
 
-   printf("%-5s %-18s %-7s %-10s %-10s %-10s %-10s\n", "PID", "Name", "Burst (ms)", "FCFS Wait (ms)", "FCFS TAT (ms)", "PRIO Wait (ms)", "PRIO TST");
-   printf("%-5s %-18s %-7s %-10s %-10s %-10s %-10s\n", "-----", "--------------------", "-------", "----------", "----------", "----------", "----------");
+   printf("%-5s %-20s %-10s %-14s %-12s %-14s %-14s\n", "PID", "Name", "Burst (ms)", "FCFS Wait (ms)", "FCFS TAT (ms)", "PRIO Wait (ms)", "PRIO TAT (ms)");
+   printf("%-5s %-18s %-7s %-10s %-10s %-10s %-10s\n", "-----", "--------------------", "----------", "--------------", "-------------", "--------------", "-------------");
 
    // here, the fcfsResults and priorityResults are macthed by PID
    for(int i = 0; i < fcfsCount; i++){
@@ -580,7 +560,7 @@ void compareSchedulers(){
          }
       }
 
-      printf("%-5d %-18s %-7d %-10d %-10d %-10d %-10d\n", 
+      printf("%-5d %-20s %-10d %-14d %-13d %-14d %-14d\n", 
          fcfsResults[i].pid,
          fcfsResults[i].name,
          fcfsResults[i].burstTime,
@@ -603,15 +583,15 @@ void compareSchedulers(){
    float prioCPU = calculateCPUUtilization(priorityResults, priorityCount);
 
    // summary is displayed here
-   printf("\n=================================================================\n");
+   printf("\n===============================================================================================\n");
    printf("%-30s %-15s %-15s\n", "Metric", "FCFS", "Priority");
-   printf("%-30s %-15s %-15s\n" "------------------------------", "---------------", "---------------");
+   printf("%-30s %-15s %-15s\n", "------------------------------", "---------------", "---------------");
    printf("%-30s %-15.2f %-15.2f\n", "Avg Waiting Time (ms)", fcfsAvgWait, prioAvgWait);
    printf("%-30s %-15.2f %-15.2f\n", "Avg Turnaround Time (ms)", fcfsAvgTAT, prioAvgTAT);
    printf("%-30s %-15.2f %-15.2f\n", "CPU Utilization (%)", fcfsCPU, prioCPU);
 
    //finally, here the better algorithm is shown 
-   printf("\n=================================================================\n");
+   printf("\n===============================================================================================\n");
    printf("BETTER : ");
    if(fcfsAvgWait < prioAvgWait){
       printf("FCFS Scheduling \n");
@@ -622,7 +602,7 @@ void compareSchedulers(){
    }else{
       printf("TIE - Both algorithms performed equally \n");
    }
-   printf("\n=================================================================\n\n");
+   printf("\n===============================================================================================\n\n");
 
    // processes are updated to TERMINATED 
    for(int i = 0; i < schedulerCount; i++){
@@ -635,6 +615,6 @@ void compareSchedulers(){
 
    // finally, the event is logged 
    logEvent("Scheduling comparison completed - both FCFS and Proirity ran.");
-   logSchedulingResults();
+   // logSchedulingResults();
 
 }
