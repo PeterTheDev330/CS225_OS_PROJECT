@@ -7,6 +7,7 @@
 #include "memory.h"
 #include "scheduler.h"
 #include "logger.h"
+#include "deadlock.h"
 
 int main(){
 
@@ -418,7 +419,36 @@ int main(){
             break;
          }
          case 4:
-            // deadlock handling 
+            
+             // deadlock handling 
+               system("cls");
+               int deadlockChoice;
+
+               do {
+                 deadlockChoice = deadlockMenu();
+
+               switch(deadlockChoice) {
+                  case 1:
+                     detectDeadlock();
+                  break;
+                  case 2:
+                     preventDeadlock();
+                  break;
+                  case 3:
+                      recoverDeadlock();
+                  break;
+                  case 4:
+                     printf("Returning to main menu...\n");
+                  break;
+                  default:
+                printf("Invalid choice!\n");
+            }
+            if(deadlockChoice != 4) {
+                  system("pause");
+                  system("cls");
+            }
+            } while(deadlockChoice != 4);
+
             break;
          case 5:
             // system log

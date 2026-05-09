@@ -6,6 +6,7 @@
 #include "logger.h"
 #include "memory.h"
 #include "scheduler.h"
+#include "deadlock.h"
 #include <stdio.h>
 
 int menu(){
@@ -104,6 +105,24 @@ int memoryMenu(){
    // printf("Enter choice: ");
 
    choice = validateInput(1, 5);
+
+   return choice;
+}
+
+int deadlockMenu(){
+
+   int choice;
+
+   printf("==============================================\n");
+   printf("DEADLOCK HANDLING\n");
+   printf("==============================================\n\n");
+
+   printf("[1] Detect Deadlock \n");
+   printf("[2] Prevent Deadlock \n");
+   printf("[3] Recover from Deadlock \n");
+   printf("[4] Back to Main Menu \n");
+
+   choice = validateInput(1, 4);
 
    return choice;
 }
