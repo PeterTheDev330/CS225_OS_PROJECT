@@ -79,3 +79,28 @@ Date / Time : 2026-05-09 11:16:52
 
 [2026-05-09 11:16:52] Memory system initialized with 8 blocks - 1024 KB total 
 
+
+==============================================
+SERC MINI - OS 
+SMART EMERGENCY RESPONSE CENTRE
+Date / Time : 2026-05-09 11:18:31
+==============================================
+
+[2026-05-09 11:18:31] Memory system initialized with 8 blocks - 1024 KB total 
+
+
+==============================================
+SERC MINI - OS 
+SMART EMERGENCY RESPONSE CENTRE
+Date / Time : 2026-05-09 11:21:21
+==============================================
+
+[2026-05-09 11:21:21] Memory system initialized with 8 blocks - 1024 KB total 
+
+
+==============================================
+SERC MINI - OS 
+SMART EMERGENCY RESPONSE CENTRE
+Date / Time : 2026-05-09 11:21:38
+==============================================
+

@@ -427,11 +427,11 @@ int main(){
                   default:
                 printf("Invalid choice!\n");
             }
-            if(deadlockChoice != 0) {
+            if(deadlockChoice != 4) {
                   system("pause");
                   system("cls");
             }
-            } while(deadlockChoice != 0);
+            } while(deadlockChoice != 4);
 
             break;
          case 5:
