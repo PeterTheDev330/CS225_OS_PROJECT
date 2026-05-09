@@ -17,7 +17,7 @@ void initLog(){
       printf("[ERROR] Could not open log file: %s\n", LOG_FILE);
       return;
    }
-
+   
    // Get the current time stamp
    time_t now = time(NULL);
    struct tm *t = localtime(&now);
