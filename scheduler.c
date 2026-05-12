@@ -488,7 +488,7 @@ void priorityCalculate(){
    // the tasks are sorted by priority (buble sort, 1 = highest)
    for(int i = 0; i < count - 1; i++){
       for(int j = 0; j < count - i - 1; j++){
-         if(queue[i].priority > queue[j + i].priority){
+         if(queue[j].priority > queue[j + 1].priority){
             PCB temp = queue[j];
             queue[j] = queue[j + 1];
             queue[j + 1] = temp;

@@ -49,6 +49,7 @@ int main(){
                      printProcessTable();
                      printf("1. Ambulance Dispatch \n2. Police Unit \n3. Fire Brigade \n\n");
                      printf("Enter Task Number: ");
+                     // getPositiveInt(1, 3, "Enter Task Number: ");
                      scanf("%d", &taskNumber);
                      taskName(taskNumber, name, sizeof(name));
 
@@ -161,7 +162,7 @@ int main(){
                      printf("\n================================================================= \n");
                      printf("DETAILED PROCESS DETAILS ");
                      printf("\n================================================================= \n");
-                     printProcessTable();
+                     // printProcessTable();
                      if(processCount == 0){
                         printf("[ERROR] No process in the system.\n");
                         break;

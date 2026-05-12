@@ -53,5 +53,6 @@ typedef struct{
 
 int validateInput(int min, int max);
 void clearBuffer();
+int getPositiveInt(int min, int max, const char* prompt);
 
 #endif
