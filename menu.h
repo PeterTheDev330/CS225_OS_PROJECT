@@ -22,12 +22,9 @@ int menu(){
    printf("[3] Memory Management \n");
    printf("[4] Deadlock Handling \n");
    printf("[5] System Logs \n");
-   printf("[6] System Information \n");
-   printf("[7] Exit \n");
+   printf("[6] Exit \n");
 
-   // printf("Enter choice: ");
-
-   choice = validateInput(1, 7);
+   choice = validateInput(1, 6, "\nEnter choice: ");
 
    return choice;
 }
@@ -49,12 +46,9 @@ int processMenu(){
    printf("[3] Resume Process \n");
    printf("[4] Terminate Process \n");
    printf("[5] View Detailed Process Information \n");
-   printf("[6] View Process Queue Status \n");
-   printf("[7] Back to Main Menu \n");
+   printf("[6] Back to Main Menu \n");
 
-   // printf("Enter choice: ");
-
-   choice = validateInput(1, 7);
+   choice = validateInput(1, 6, "\nEnter Choice: ");
 
    return choice;
    
@@ -75,11 +69,9 @@ int schedulingMenu(){
    // printf("[1] Load Process into Scheduler \n");
    printf("[1] Run FCFS Scheduler \n");
    printf("[2] Run Priority Scheduler \n");
-   printf("[3] Compare Both Algorithms \n");
-   printf("[4] View Scheduling Results \n");
-   printf("[5] Back to Main Menu \n");
+   printf("[3] Back to Main Menu \n");
 
-   choice = validateInput(1, 6);
+   choice = validateInput(1, 3, "\nEnter Choice: ");
 
    return choice;
    
@@ -104,29 +96,10 @@ int memoryMenu(){
 
    // printf("Enter choice: ");
 
-   choice = validateInput(1, 5);
+   choice = validateInput(1, 4, "\nEnter Choice: ");
 
    return choice;
 }
-
-int deadlockMenu(){
-
-   int choice;
-
-   printf("=================================================================\n");
-   printf("DEADLOCK HANDLING\n");
-   printf("=================================================================\n\n");
-
-   printf("[1] Detect Deadlock \n");
-   printf("[2] Prevent Deadlock \n");
-   printf("[3] Recover from Deadlock \n");
-   printf("[4] Back to Main Menu \n");
-
-   choice = validateInput(1, 4);
-
-   return choice;
-}
-
 
 int logMenu(){
 
@@ -144,8 +117,32 @@ int logMenu(){
 
    // printf("Enter choice: ");
 
-   choice = validateInput(1, 3);
+   choice = validateInput(1, 3, "\nEnter Choice: ");
 
    return choice;
 }
+
+int deadlockMenu(){
+
+   int choice;
+
+   printf("=================================================================\n");
+   printf("DEADLOCK HANDLING \n");
+   printf("=================================================================\n\n");
+
+// the resource table is always shwon at the top
+   printResourceTable();
+
+   printf("[1] Request Resources \n");
+   printf("[2] Release Resources \n");
+   printf("[3] View Allocation Table \n");
+   printf("[4] Check System Safety State \n");
+   printf("[5] Back to Main Menu \n");
+
+   choice = validateInput(1, 5, "\nEnter Choice: ");
+
+   return choice;
+}
+
+
 #endif

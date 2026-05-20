@@ -51,8 +51,7 @@ typedef struct{
    int occupiedByPID;         // -1 if free
 } MemoryBlock;
 
-int validateInput(int min, int max);
+int validateInput(int min, int max, const char* prompt);
 void clearBuffer();
-int getPositiveInt(int min, int max, const char* prompt);
 
 #endif

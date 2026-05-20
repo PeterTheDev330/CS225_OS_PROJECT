@@ -1,6 +1,7 @@
 #include "memory.h"
 #include "process.h"
 #include "logger.h"
+#include "deadlock.h"
 
 // Definition of global memory table
 MemoryBlock memoryTable[MAX_MEMORY_BLOCKS];
@@ -20,11 +21,6 @@ void initMemory(){
       memoryTable[i].isOccupied = 0;            // 0 means free
       memoryTable[i].occupiedByPID = -1;        // -1 means no process yet
    }
-
-   // Confirm that the blocks were created successfully 
-   printf("[MEMORY] Memory initialized successfully. \n");
-   printf("Total blocks : %d \n", memoryBlockCount);
-   printf("Total memory : %d \n", MEMORY_SIZE);
 
    // And finally, the event is logged 
    logEvent("Memory system initialized with 8 blocks - 1024 KB total \n");
@@ -121,7 +117,15 @@ int allocateMemory(int pid, int memoryRequired, AllocationStrategy strategy){
    // second, we check if a process does not have memory allocated to it already
    if(p -> memoryBlockID != -1){
       printf("\n[ERROR] Process %d already has memory allocated. \n", pid);
-      printf("Deallocate first, before reallocating. \n");
+
+      return -1;
+
+   }
+
+   if(p -> state == TERMINATED){
+      printf("\n[ERROR] Process %d (%s) is terminated.", pid, p -> name);
+      printf("Cannot allocate memory to a terminated process. \n");
+
       return -1;
    }
 
@@ -159,6 +163,19 @@ int allocateMemory(int pid, int memoryRequired, AllocationStrategy strategy){
    // and now, the PCB is also updated 
    p -> memoryBlockID = blockIndex;
 
+   int hasResources = 0;
+   for(int i = 0; i < NUM_RESOURCES; i++){
+      if(allocation[processIndex][i] > 0){
+         hasResources = 1;
+      }
+   }
+   if(p -> memoryBlockID != -1 && hasResources == 1){
+
+      processTable[processIndex].state = READY;
+      addToSchedulerQueue(processTable[processIndex].pid);
+
+   }
+
    // the event is then logged to the log file
    char entry[100];
 
@@ -177,8 +194,6 @@ int allocateMemory(int pid, int memoryRequired, AllocationStrategy strategy){
    printf("================================================================= \n\n");
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
-   // logMemoryState();
-
    return blockIndex;
 }
 
@@ -194,9 +209,16 @@ void deallocateMemory(int pid){
    PCB *p = &processTable[processIndex];
 
    // checking that process actually has memory allocated to it 
-   if(p -> memoryBlockID == -1){
-      printf("\n[ERROR] Process %d hsa no memory allocated. \n", pid);
+   if(processTable[processIndex].state == TERMINATED){
+      printf("\n[ERROR] Process is already terminated. \n");
+
       return;
+
+   }else if(p -> memoryBlockID == -1){
+      printf("\n[ERROR] Process %d (%s) has no memory allocated. \n", pid, p -> name);
+
+      return;
+
    }
 
    // now, get the block
@@ -224,7 +246,30 @@ void deallocateMemory(int pid){
    printf("Memory Freed :  %d KB\n", b -> totalSize);
    printf("================================================================ \n\n");
 
-   // logMemoryState();
+}
+void deallocateMemorySilently(int pid){
+
+   // checking that a process exists 
+   int processIndex = findProcess(pid);
+
+   PCB *p = &processTable[processIndex];
+
+   // now, get the block
+   int blockIndex = p -> memoryBlockID;
+   MemoryBlock *b = &memoryTable[blockIndex];
+
+   // finally, reset the memory block back to free
+   b -> isOccupied = 0;
+   b -> occupiedByPID = -1;
+   b -> freeSize = b -> totalSize;     // restore to full size
+
+   // also, the PCB is reset 
+   p -> memoryBlockID = -1;
+
+   // the event of deallocation is also logged 
+   char entry[100];
+   sprintf(entry, "Process %d (%s) deallocated Block %d.", pid, p -> name, blockIndex);
+   logEvent(entry);
 
 }
 

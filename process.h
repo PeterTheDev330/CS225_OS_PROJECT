@@ -17,6 +17,7 @@ int findProcess(int pid);  // done
 void viewDetails(int pid);    // done
 void viewProcessQueue();      // done
 void taskName(int taskNumber, char *name, size_t nameSize);    // done
-
+void removeProcess(int pid);     // done
+void addToSchedulerQueue(int pid);     // done
 
 #endif

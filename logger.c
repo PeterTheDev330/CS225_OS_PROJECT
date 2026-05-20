@@ -34,8 +34,6 @@ void initLog(){
    // Now, this information has to be flushed to the momery immediately 
    fflush(logFile);
 
-   printf("[LOG] Logger initialised. Writing to %s\n", LOG_FILE);
-
 }
 
 void logEvent(const char *event){
@@ -58,57 +56,6 @@ void logEvent(const char *event){
    // The log is flushed now
    fflush(logFile);
 
-}
-
-void logMemoryState(){
-
-   // first, a check is done to ensure the file is open 
-   if(logFile == NULL){
-      printf("\n[ERROR] Log file is not open. \n");
-      return;
-   }
-
-   // now, the time stamp is retrieved 
-   time_t now = time(NULL);
-   struct tm *t = localtime(&now);
-   char timestamp[30];
-   strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", t);
-
-   // the header is written at this point 
-   fprintf(logFile, "\n[%s] MEMORY STATE SNAPSHOT \n", timestamp);
-   fprintf(logFile, "%-8s %-12s %-12s %-12s %-10s\n", "Block", "Total (KB)", "Free (KB)", "Status", "PID");
-   fprintf(logFile, "%-8s %-12s %-12s %-12s %-10s\n", "--------", "------------", "------------", "------------", "----------");
-
-   // each memory block is now written 
-   int totalFree =0;
-   int totalUsed = 0;
-
-   for(int i = 0; i < memoryBlockCount; i++){
-      MemoryBlock *b = &memoryTable[i];
-
-      if(b -> isOccupied){
-         totalUsed += b -> totalSize - b -> freeSize;
-      }else{
-         totalFree += b -> freeSize;
-      }
-
-      fprintf(logFile, "%-8d %-12d %-12d %-12s %-10d\n",
-         b -> blockID,
-         b -> totalSize,
-         b -> freeSize, 
-         b -> isOccupied ? "OCCUPIED" : "FREE",
-         b -> occupiedByPID
-      );
-
-      // and finally, a summary is written 
-      fprintf(logFile, "Total Memory : %d KB\n", MEMORY_SIZE);
-      fprintf(logFile, "Used Memory : %d KB\n", totalUsed);
-      fprintf(logFile, "Free Memory : %d KB\n", totalFree);
-      fprintf(logFile, "END OF MEMORY SNAPSHOT \n\n");
-
-      // and the log is flushed 
-      fflush(logFile);
-   }
 }
 
 void logSchedulingResults(){
@@ -261,6 +208,7 @@ void clearLog(){
       // Open the log file in append mode
       logFile = fopen(LOG_FILE, "w");
       printf("\n[SUCCESS] Log file cleared successfully. \n");
+      initLog();
    }
 
    // // Now, this information has to be flushed to the memory immediately 
@@ -295,7 +243,5 @@ void closeLog(){
 
    // For safety purposes, set to NULL
    logFile = NULL;
-
-   printf("[LOG] Logger closed successfully.");
 
 }

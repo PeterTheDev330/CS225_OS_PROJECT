@@ -1,6 +1,7 @@
 #include "process.h"
 #include "logger.h"
 #include "memory.h"
+#include "deadlock.h"
 
 PCB processTable[MAX_PROCESSES];
 int processCount = 0;
@@ -10,7 +11,7 @@ static int nextPID = 101;
 extern PCB schedulerQueue[MAX_PROCESSES];
 extern int schedulerCount;
 
-// These are called helper functions 
+// helper functions are defined here
 const char *getStateName(ProcessState state){
    switch(state){
       case NEW:   return "New"; break;
@@ -44,6 +45,54 @@ void taskName(int taskNumber, char *name, size_t nameSize){
 
    name[nameSize - 1] = '\0';
 }
+
+void removeProcess(int pid){
+   int idx = findProcess(pid);
+   if (idx == -1) return;
+
+   PCB *p = &processTable[idx];
+
+   // Step 1 — deallocate memory
+   if (p->memoryBlockID != -1) {
+      deallocateMemory(pid);
+   }
+
+   // Step 2 — set state to TERMINATED
+   p -> state = TERMINATED;
+
+   // Step 3 — remove from scheduler queue
+   for (int i = 0; i < schedulerCount; i++) {
+      if (schedulerQueue[i].pid == pid) {
+         for (int j = i; j < schedulerCount - 1; j++) {
+               schedulerQueue[j] = schedulerQueue[j + 1];
+         }
+         schedulerCount--;
+         break;
+      }
+   }
+
+}
+
+void addToSchedulerQueue(int pid){
+
+   int idx = findProcess(pid);
+   if (idx == -1) return;
+
+   // the process is only added to the ready queue if its READY
+   if (processTable[idx].state != READY) return;
+
+   // here, a process is  chekcked if it's not already in the queue
+   for (int i = 0; i < schedulerCount; i++) {
+      if (schedulerQueue[i].pid == pid) return;
+   }
+
+   // and finally, the process is added to the queue
+   schedulerQueue[schedulerCount] = processTable[idx];
+   schedulerCount++;
+
+   printf("[QUEUE] Process %d (%s) added to Scheduler Queue.\n", pid, processTable[idx].name);
+
+}
 // Helper functions end here
 
 void createProcess(char *name, int priority, int burstTime, int memoryRequired){
@@ -65,7 +114,7 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    p -> pid = nextPID++;
    strncpy(p -> name, name, 30);
    p -> name[29] = '\0';
-   p -> state = READY;
+   p -> state = NEW;
    p -> priority = priority;
    p -> burstTime = burstTime;
    p -> arrivalTime = processCount;
@@ -76,9 +125,6 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    p -> memoryBlockID = -1;
 
    processCount++;
-
-   schedulerQueue[schedulerCount] = processTable[processCount - 1];  // copy all the ready processes into scheduler queue
-   schedulerCount++;
 
    printf("\n[SUCCESS] Emergency Task created successfully. \n");
    printf("================================================================= \n");
@@ -97,14 +143,12 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    printf(" Processes in system  :  %d / %d\n\n", processCount, MAX_PROCESSES);
 
    char entry[100];
-   sprintf(entry, "Process %d (%s) created - state : READY", p -> pid, p -> name);
+   sprintf(entry, "Process %d (%s) created - state : NEW", p -> pid, p -> name);
    logEvent(entry);
 
 }
 
 void suspendProcess(int pid){
-
-   // printProcessTable();
 
    int i = findProcess(pid);
 
@@ -232,8 +276,6 @@ void terminateProcess(int pid){
 
 }
 
-
-
 void printProcessTable(){
    // printf("============================================================");
    printf("Current Processes: \n");
@@ -309,47 +351,4 @@ void viewDetails(int pid){
 
    printf("=================================================================\n");
 
-}
-
-void viewProcessQueue(){
-
-   // Count how many processes are in the READY state
-   int readyCount = 0;
-   for(int i = 0; i < processCount; i++){
-      if(processTable[i].state == READY){
-         readyCount++;
-      }
-   }
-
-   // Show that the queue is empty 
-   if(readyCount == 0){
-      printf("\nNo processes currently in the ready queue.\n");
-      printf("=================================================================\n\n");
-      return;
-   }
-
-   printf("%-10s %-6s %-20s %-10s %-10s\n", "Position", "PID", "Name", "Priority", "Burst (ms)");
-   printf("%-10s %-6s %-20s %-10s %-10s\n", "--------", "-----", "------------------", "--------", "---------");
-
-   // Here, we print out only the processes that are in the READY state
-   int position = 1;
-   for(int i = 0; i < processCount; i++){
-      PCB *p = &processTable[i];
-
-      if(p -> state != READY) continue;
-
-      printf("%-10d %-6d %-20s %-10d %-10d\n", 
-            position, 
-            p -> pid,
-            p -> name,
-            p -> priority,
-            p -> burstTime
-      );
-
-      position++;
-   }
-
-   printf("=================================================================\n\n");
-   printf("Processes waiting for CPU: %d\n\n", readyCount);
-   
 }

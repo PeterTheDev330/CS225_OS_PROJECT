@@ -13,6 +13,7 @@ int main(){
 
    initLog();     // The logger is started at this point, before anything else.
    initMemory();  // The memory block is initialized here, only once.
+   initDeadlock();   // The deadlock module is initialized here
 
    static int pid;
    int choice;
@@ -40,35 +41,27 @@ int main(){
 
                      system("cls");
 
-                     // Show a process table of all the processes that are currently scheduled for processing 
-                     // printProcessTable();
-
                      printf("\n================================================================= \n");
                      printf("CREATE EMERGENCY TASK ");
                      printf("\n================================================================= \n\n");
                      printProcessTable();
                      printf("1. Ambulance Dispatch \n2. Police Unit \n3. Fire Brigade \n\n");
-                     printf("Enter Task Number: ");
-                     // getPositiveInt(1, 3, "Enter Task Number: ");
-                     scanf("%d", &taskNumber);
+                     taskNumber = validateInput(1, 3, "\nEnter Task Number: ");
                      taskName(taskNumber, name, sizeof(name));
 
-                     printf("Priority (1 = Critical, 2 = High, 3 = Medium, 4 = Low, 5 = Minimal): ");
-                     scanf("%d", &priority);
+                     priority = validateInput(1, 5, "\nPriority (1 = Critical, 2 = High, 3 = Medium, 4 = Low, 5 = Minimal): ");
                      if(priority < 1 || priority > 5){
                         printf("[ERROR] Priority must be between 1 and 5. \n");
                         break;
                      }
 
-                     printf("Burst time (ms): ");
-                     scanf("%d", &burstTime);
+                     burstTime = validateInput(1, 1000, "\nBurst Time (ms): ");
                      if(burstTime <= 0){
                         printf("[ERROR] Burst time must be greater than 0. \n");
                         break;
                      }
 
-                     printf("Memory required (KB, max %d): ", MEMORY_SIZE);
-                     scanf("%d", &memoryRequired);
+                     memoryRequired = validateInput(1, 1024, "\nMemory required (KB, max 1024): ");
                      if(memoryRequired <= 0 || memoryRequired > MEMORY_SIZE){
                         printf("[ERROR] Memory must be between 1 and %d KB. \n", MEMORY_SIZE);
                         break;
@@ -78,8 +71,6 @@ int main(){
                      
                      system("pause");
                      system("cls");
-
-                     // processChoice = processMenu();
 
                      break;
                   }
@@ -93,6 +84,10 @@ int main(){
                      printProcessTable();
                      if(processCount == 0){
                         printf("[ERROR] No processes in the system. \n");
+
+                        system("pause");
+                        system("cls");
+
                         break;
                      }
 
@@ -116,6 +111,10 @@ int main(){
                      printProcessTable();
                      if(processCount == 0){
                         printf("[ERROR] No processes in the system. \n");
+
+                        system("pause");
+                        system("cls");
+
                         break;
                      }
 
@@ -140,6 +139,10 @@ int main(){
                      printProcessTable();
                      if(processCount == 0){
                         printf("[ERROR] No processes in the system. \n");
+
+                        system("pause");
+                        system("cls");
+
                         break;
                      }
 
@@ -165,6 +168,10 @@ int main(){
                      // printProcessTable();
                      if(processCount == 0){
                         printf("[ERROR] No process in the system.\n");
+
+                        system("pause");
+                        system("cls");
+
                         break;
                      }
                      printProcessTable();
@@ -185,21 +192,6 @@ int main(){
                      break;
                   }
                   case 6:{
-                     // view process queue status 
-                     system("cls");
-
-                     printf("\n================================================================= \n");
-                     printf("READY PROCESS QUEUE ");
-                     printf("\n================================================================= \n");
-
-                     viewProcessQueue();
-
-                     system("pause");
-                     system("cls");
-
-                     break;
-                  }
-                  case 7:{
                      // back to main menu
                      system("cls");
 
@@ -211,11 +203,7 @@ int main(){
                   }
                }
 
-
-               // if(processChoice != 7){
-               //    system("cls");
-               // }
-            }while(processChoice != 7);
+            }while(processChoice != 6);
 
             break;
          case 2:
@@ -261,43 +249,10 @@ int main(){
                      break;
                   }
                   case 3:{
-                     // compare algorithms
-
-                     system("cls");
-
-                     printf("\n===============================================================================================\n");
-                     printf("CPU SCHEDULING COMPARISON ");
-                     printf("\n===============================================================================================\n");
-
-                     compareSchedulers();
-
-                     system("pause");
-                     system("cls");
-                     
-                     break;
-                  }
-                  case 4:{
-                     // view scheduling results 
-
-                     system("cls");
-
-                     printf("\n=============================================================================\n");
-                     printf("SAVED SCHEDULING RESULTS ");
-                     printf("\n=============================================================================\n");
-
-                     printSchedulingResults();
-
-                     system("pause");
-                     system("cls");
-                     
-                     break;
-                  }
-                  case 5:{
                      // back to main menu
 
                      // system("pause");
                      system("cls");
-                     
                      break;
                   }
                   default:{
@@ -307,7 +262,7 @@ int main(){
                   }
                }
 
-            }while(schedulingChoice != 5);
+            }while(schedulingChoice != 3);
 
             break;
 
@@ -350,6 +305,16 @@ int main(){
 
                      if(i == -1){
                         printf("\n[ERROR] PID %d not found. \n", pid);
+
+                        system("pause");
+                        system("cls");
+
+                        break;
+                     }
+
+                     // block terminated processes
+                     if (processTable[i].state == TERMINATED) {
+                        printf("[ERROR] Cannot allocate memory to a terminated process.\n");
 
                         system("pause");
                         system("cls");
@@ -442,45 +407,73 @@ int main(){
          case 4:
             
              // deadlock handling 
-               system("cls");
-               int deadlockChoice;
+            system("cls");
+            int deadlockChoice;
+            int pid;
+            int request[NUM_RESOURCES];
 
-               do {
-                 deadlockChoice = deadlockMenu();
+            do {
+               deadlockChoice = deadlockMenu();
 
                switch(deadlockChoice) {
-                  case 1:
-                     detectDeadlock();
+                  case 1:{
+                     // request for resources
+
+                     printf("Enter PID to request resources for: ");
+                     scanf("%d", &pid);
+                     while(getchar() != '\n');
+                     
+                     requestResources(pid, request);
+
+                     system("pause");
+                     system("cls");
+
+                     break;
+                  }
+                  case 2:{
+                     // release resources 
+
+                     printf("Enter PID to request resources for: ");
+                     scanf("%d", &pid);
+                     while(getchar() != '\n');
+                     
+                     releaseResources(pid);
 
                      system("pause");
                      system("cls");
                      break;
-                  case 2:
-                     preventDeadlock();
+                  }
+                  case 3:{
+                     // print an allocation table
+
+                     printAllocationTable();
 
                      system("pause");
                      system("cls");
                      break;
-                  case 3:
-                     recoverDeadlock();
+                  }
+                  case 4:{
+                     // detect a deadlock 
+
+                     isSafeState();
 
                      system("pause");
                      system("cls");
                      break;
-                  case 4:
-                     printf("Returning to main menu...\n");
-
-                     // system("pause");
+                  }
+                  case 5:{
+                     // back to Main Menu
                      system("cls");
+                     
                      break;
-                  default:
+                  }
+                  default:{
                      printf("Invalid choice!\n");
-            }
-            // if(deadlockChoice != 4) {
-            //       system("pause");
-            //       system("cls");
-            // }
-            } while(deadlockChoice != 4);
+                     break;
+                  }
+               }
+
+            } while(deadlockChoice != 5);
 
             break;
          case 5:
@@ -494,6 +487,7 @@ int main(){
 
                switch(logChoice){
                   case 1:{
+                     // view system log
                      system("cls");
 
                      viewLog();
@@ -504,6 +498,7 @@ int main(){
                      break;
                   }
                   case 2:{
+                     // clear the system log
                      system("cls");
 
                      clearLog();
@@ -526,19 +521,11 @@ int main(){
                   }
 
                }
-
-               if(logChoice != 3) {
-                  // system("pause");
-                  system("cls");
-               }
             } while(logChoice != 3);
 
             break;
-         
-         case 6:  
-            // system information
-            break;
-         case 7: 
+
+         case 6: 
             // exit
             closeLog(); // Now, the logger is closed on exit more cleanly 
             return 0;
