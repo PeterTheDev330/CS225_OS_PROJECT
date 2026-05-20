@@ -72,7 +72,6 @@ void removeProcess(int pid){
    }
 
 }
-
 void addToSchedulerQueue(int pid){
 
    int idx = findProcess(pid);
@@ -132,10 +131,10 @@ void createProcess(char *name, int priority, int burstTime, int memoryRequired){
    printf(" Name  :  %s\n", p-> name);
    printf(" State :  %s\n", getStateName(p-> state));
    printf(" Priority :  %d %s\n", p-> priority, 
-            p-> priority == 1 ? "(Critical)" : 
-            p-> priority == 2 ? "(High)" : 
-            p-> priority == 3 ? "(Medium)" : 
-            p-> priority == 4 ? "(Low)" : "(Minimal)");
+      p-> priority == 1 ? "(Critical)" : 
+      p-> priority == 2 ? "(High)" : 
+      p-> priority == 3 ? "(Medium)" : 
+      p-> priority == 4 ? "(Low)" : "(Minimal)");
    printf(" Burst Time  :  %d ms\n", p-> burstTime);
    printf(" Memory Needed  :  %d KB\n", p-> memoryRequired);
    printf(" Arrival Order  :  %d\n", p-> arrivalTime);
@@ -166,6 +165,11 @@ void suspendProcess(int pid){
 
    if(p -> state == TERMINATED){
       printf("\n[ERROR] Process %d is already terminated.\n", pid);
+      return;
+   }
+   
+   if(p -> state == NEW){
+      printf("\n[ERROR] Cannot suspend new process. \n");
       return;
    }
 

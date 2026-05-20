@@ -48,7 +48,7 @@ void initDeadlock(){
         }
     }
 
-    logEvent("Deadlock resource manager initialized.");
+    logEvent("Deadlock resource manager initialized. \n");
 
 }
 
