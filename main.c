@@ -419,6 +419,17 @@ int main(){
                   case 1:{
                      // request for resources
 
+                     system("cls");
+
+                     printf("\n================================================================= \n");
+                     printf("REQUEST RESOURCES ");
+                     printf("\n================================================================= \n");
+
+                     // the process table is also shown here
+                     printProcessTable();
+                     // the resource table is always shown at the top
+                     printResourceTable();
+
                      printf("Enter PID to request resources for: ");
                      scanf("%d", &pid);
                      while(getchar() != '\n');
@@ -433,6 +444,17 @@ int main(){
                   case 2:{
                      // release resources 
 
+                     system("cls");
+
+                     printf("\n================================================================= \n");
+                     printf("RELEASE RESOURCES ");
+                     printf("\n================================================================= \n");
+
+                     // the process table is also shown here
+                     printProcessTable();
+                     // the resource table is always shown at the top
+                     printResourceTable();
+
                      printf("Enter PID to request resources for: ");
                      scanf("%d", &pid);
                      while(getchar() != '\n');
@@ -446,6 +468,8 @@ int main(){
                   case 3:{
                      // print an allocation table
 
+                     system("cls");
+
                      printAllocationTable();
 
                      system("pause");
@@ -454,6 +478,12 @@ int main(){
                   }
                   case 4:{
                      // detect a deadlock 
+
+                     system("cls");
+
+                     printf("\n================================================================= \n");
+                     printf("DETECT DEADLOCK ");
+                     printf("\n================================================================= \n");
 
                      isSafeState();
 
@@ -535,5 +565,6 @@ int main(){
       }
 
    }
-    return 0;
+   
+   return 0;
 }

@@ -84,6 +84,9 @@ void fcfsScheduling(){
 
    for(int i = 0; i < count; i++){
 
+      char entry[100];
+      sprintf(entry, "\nFCFS Scheduling for Process %d (%s) running. \n", queue[i].pid, queue[i].name);
+      logEvent(entry);
  
       // showing the scheduling starting 
       printf("\n[CPU] Running PID %d (%s) ... \n", queue[i].pid, queue[i].name);
@@ -141,6 +144,12 @@ void fcfsScheduling(){
       printf("Waiting Time : %d ms \n", queue[i].waitingTime);
       printf("Turnaround Time : %d ms \n", queue[i].turnaroundTime);
 
+      // and now, the event is logged 
+      sprintf(entry, "Process %d Gant Chat > Arrival Time : %d | Burst Time : %d | Waiting Time : %d | Turnaround Time : %d ", queue[i].pid, queue[i].arrivalTime, queue[i].burstTime, queue[i].waitingTime, queue[i].turnaroundTime);
+      logEvent(entry);
+      sprintf(entry, "FCFS Scheduling for Process %d (%s) complete.", queue[i].pid, queue[i].name);
+      logEvent(entry);
+
    }
 
    // now, printing the results
@@ -170,10 +179,7 @@ void fcfsScheduling(){
    // log event now
    // logEvent("FCFS Schudling complete. ");
 
-   // and now, the event is logged 
-   char entry[100];
-   sprintf(entry, "FCFS Scheduling for process %d (%s) complete.", queue[fcfsCount].pid, queue[fcfsCount].name);
-   logEvent(entry);
+
 
 }
 
@@ -337,70 +343,5 @@ void printSchedulerStatus(){
    printf("Ready for scheduling : %d\n", readyCount);
    printf("Loaded into queue : %d\n", schedulerCount);
    printf("=================================================================\n");
-
-}
-
-int validateQueue() {
-
-    printf("\n[SCHEDULER] Validating processes...\n");
-    printf("==================================================\n");
-    printf("  %-6s %-18s %-10s\n", "PID", "Name", "Status");
-    printf("  %-6s %-18s %-10s\n", "------", "------------------", "----------");
-
-    // remove non-READY processes from scheduler queue
-    int i = 0;
-    int skippedCount = 0;
-    int readyCount   = 0;
-
-    while (i < schedulerCount) {
-
-        int idx = findProcess(schedulerQueue[i].pid);
-        if (idx == -1) {
-            i++;
-            continue;
-        }
-
-        if (processTable[idx].state == READY) {
-            // keep in queue
-            printf("  %-6d %-18s %-10s\n", schedulerQueue[i].pid, schedulerQueue[i].name, "READY");
-            readyCount++;
-            i++;
-
-        } else {
-            // skip — remove from queue
-            printf("  %-6d %-18s %-10s (%s)\n", schedulerQueue[i].pid, schedulerQueue[i].name, "SKIPPED", getStateName(processTable[idx].state));
-
-            // shift queue left
-            for (int k = i; k < schedulerCount - 1; k++) {
-               schedulerQueue[k] = schedulerQueue[k + 1];
-            }
-            schedulerCount--;
-            skippedCount++;
-            // do not increment i
-        }
-    }
-
-    printf("==================================================\n");
-
-    // summary
-    if (skippedCount > 0) {
-        printf("[INFO] %d process(es) skipped not in READY state.\n", skippedCount);
-        printf("Allocate memory AND resources to make them READY.\n");
-    }
-
-    // check if anything is left to schedule
-    if (readyCount == 0) {
-        printf("\n[ERROR] No processes are in READY state.\n");
-        printf("No process can be scheduled.\n");
-        printf("\n  To make a process READY:\n");
-        printf("  1. Create a process\n");
-        printf("  2. Allocate memory via Memory Management\n");
-        printf("  3. Allocate resources via Deadlock Handling\n");
-        printf("  4. Process state will automatically change to READY\n\n");
-        return 0;
-    }
-
-    printf("[OK] %d process(es) ready to schedule.\n\n", readyCount);
-    return 1;
 
 }

@@ -74,7 +74,7 @@ int getTaskType(char *name){
 void printResourceTable(){
 
     printf("\n=================================================================\n");
-    printf("RESOURCES AVAILABILITY ");
+    printf("RESOURCES AVAILABLE ");
     printf("\n=================================================================\n");
     printf("%-15s %-10s %-10s %-10s \n", "Resource", "Available", "Total", "Used");
     printf("%-15s %-10s %-10s %-10s \n", "---------------", "----------", "----------", "----------");
@@ -257,7 +257,7 @@ void releaseResources(int pid){
     // first step is to find the process
     int idx = findProcess(pid);
     if(idx == -1){
-        printf("\n[ERROR] Process Process %d not found.", pid);
+        printf("\n[ERROR] Process %d not found. \n", pid);
         return;
     }
 
@@ -449,28 +449,28 @@ int isSafeState(){
 
 void printAllocationTable(){
 
-    printf("\n=================================================================\n");
+    printf("\n================================================================================================================\n");
     printf("RESOURCE ALLOCATION TABLE");
-    printf("\n=================================================================\n");
+    printf("\n================================================================================================================\n");
 
-    printf("%-6s %-18s", "PID", "Name");
+    printf("%-6s %-20s", "PID", "Name");
     for(int j = 0; j < NUM_RESOURCES; j++){
-        printf("%-6s", resourceNames[j]);
+        printf("%-15s", resourceNames[j]);
     }
     printf("\n");
 
-    printf("%-6s %-18s", "------", "------------------");
+    printf("%-6s %-20s", "------", "------------------");
     for(int j = 0; j < NUM_RESOURCES; j++){
-        printf("%-6s", "------");
+        printf("%-15s", "---------------");
     }
     printf("\n");
 
     // here comes the allocation matrix
-    printf("\nALLOCATION: \n");
+    printf("\nALLOCATED: \n");
     for(int i = 0; i < processCount; i++){
-        printf("%-6d %-18s", processTable[i].pid, processTable[i].name);
+        printf("%-6d %-20s", processTable[i].pid, processTable[i].name);
         for(int j = 0; j < NUM_RESOURCES; j++){
-            printf("%-6d", allocation[i][j]);
+            printf("%-15d", allocation[i][j]);
         }
         printf("\n");
 
@@ -479,9 +479,9 @@ void printAllocationTable(){
     // here comes the maximum matrix
     printf("\nMAXIMUM: \n");
     for(int i = 0; i < processCount; i++){
-        printf("%-6d %-18s", processTable[i].pid, processTable[i].name);
+        printf("%-6d %-20s", processTable[i].pid, processTable[i].name);
         for(int j = 0; j < NUM_RESOURCES; j++){
-            printf("%-6d", maximumResources[i][j]);
+            printf("%-15d", maximumResources[i][j]);
         }
         printf("\n");
 
@@ -490,9 +490,9 @@ void printAllocationTable(){
     // here comes the needed matrix
     printf("\nNEEDED: \n");
     for(int i = 0; i < processCount; i++){
-        printf("%-6d %-18s", processTable[i].pid, processTable[i].name);
+        printf("%-6d %-20s", processTable[i].pid, processTable[i].name);
         for(int j = 0; j < NUM_RESOURCES; j++){
-            printf("%-6d", neededResources[i][j]);
+            printf("%-15d", neededResources[i][j]);
         }
         printf("\n");
 
@@ -500,10 +500,11 @@ void printAllocationTable(){
 
     // here comes the resources that are available
     printf("\nAVAILABLE: \n");
+    printf("\t\t\t   ");
     for(int j = 0; j < NUM_RESOURCES; j++){
-        printf("%-6d", availableResources[j]);
+        printf("%-15d", availableResources[j]);
     }
 
-    printf("\n=================================================================\n\n");
+    printf("\n================================================================================================================\n\n");
 
 }

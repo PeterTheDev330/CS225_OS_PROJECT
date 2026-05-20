@@ -130,7 +130,9 @@ int deadlockMenu(){
    printf("DEADLOCK HANDLING \n");
    printf("=================================================================\n\n");
 
-// the resource table is always shwon at the top
+   // the process table is also shown here
+   printProcessTable();
+   // the resource table is always shown at the top
    printResourceTable();
 
    printf("[1] Request Resources \n");

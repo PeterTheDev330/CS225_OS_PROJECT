@@ -28,7 +28,6 @@ extern int priorityCount;
 void loadProcesses();         // done
 void fcfsScheduling();        // done
 void priorityScheduling();    // done
-int validateQueue();            // needs more work
 void printSchedulingResults();    // done 
 void printSchedulerStatus();     // done
 float calculateAvgWaiting(SchedulingResult results[], int count);         // done
