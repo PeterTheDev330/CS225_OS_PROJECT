@@ -6,8 +6,7 @@
 #include <time.h>
 
 void initLog();         // done
-void logEvent();        // done
-void logMemoryState();  // done 
+void logEvent(const char *event);        // done
 void logSchedulingResults();     // done
 void viewLog();         // done
 void clearLog();

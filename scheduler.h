@@ -25,10 +25,8 @@ extern int fcfsCount;
 extern int priorityCount;
 
 // Function prototype declarations 
-void loadProcesses();         // done
 void fcfsScheduling();        // done
 void priorityScheduling();    // done
-void printSchedulingResults();    // done 
 void printSchedulerStatus();     // done
 float calculateAvgWaiting(SchedulingResult results[], int count);         // done
 float calculateAvgTurnaround(SchedulingResult results[], int count);         // done

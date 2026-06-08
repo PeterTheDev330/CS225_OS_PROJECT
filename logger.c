@@ -102,7 +102,7 @@ void logSchedulingResults(){
    }
 
       // Priority results are written, if available 
-   if(fcfsCount > 0){
+   if(priorityCount > 0){
       fprintf(logFile, "PRIORITY RESULTS \n");
       fprintf(logFile, "%-6s %-20s %-8s %-12s %-15s\n", "PID", "Name", "Burst (ms)", "Wait (ms)", "Turnaround (ms)");
       fprintf(logFile, "%-6s %-20s %-8s %-12s %-15s\n", "------", "--------------------", "--------", "------------", "---------------");

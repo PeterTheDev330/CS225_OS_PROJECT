@@ -70,7 +70,7 @@ void fcfsScheduling(){
    // the tasks are sorted by arrival time (buble sort)
    for(int i = 0; i < count - 1; i++){
       for(int j = 0; j < count - i - 1; j++){
-         if(queue[i].arrivalTime > queue[j + i].arrivalTime){
+         if(queue[i].arrivalTime > queue[j + 1].arrivalTime){
             PCB temp = queue[j];
             queue[j] = queue[j + 1];
             queue[j + 1] = temp;
