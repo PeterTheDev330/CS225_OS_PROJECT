@@ -6,9 +6,9 @@
 #include <string.h>
 
 // System contants
-#define MAX_PROCESSES 10
+#define MAX_PROCESSES 8
 #define MEMORY_SIZE 1024 // in kb
-#define MAX_MEMORY_BLOCKS 10
+#define MAX_MEMORY_BLOCKS 8
 #define LOG_FILE "serc_log.txt"
 #define SCHEDULING_SPEED 1000    // millisecond per burst unit
 

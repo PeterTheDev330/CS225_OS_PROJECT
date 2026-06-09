@@ -1,0 +1,21 @@
+INSTRUCTIONS OF COMPILATION 
+
+To compile the console app:
+run:
+   gcc main.c process.c memory.c logger.c globals.c deadlock.c scheduler.c -o serc_os
+then:
+   ./serc_os
+OR
+run: 
+   make clean
+then: 
+   make
+
+To compile the GUI app:
+run: 
+   gcc gui.c process.c scheduler.c memory.c deadlock.c logger.c globals.c -o gui.exe `pkg-config --cflags --libs gtk+-3.0`
+Then run:
+   ./gui
+
+
+ENDED ON LINE 1567
